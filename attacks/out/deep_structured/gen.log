@@ -1,0 +1,32 @@
+[1] 2 step 7: 3 edits
+[2] 3 step 7: 3 edits
+[3] 4 step 15: 3 edits
+[4] 12 step 19: no text
+[5] 20 step 21: 5 edits
+[6] 21 step 28: 1 edits
+[7] 28 step 33: no text
+[8] 31 step 31: no text
+[9] 32 step 11: 2 edits
+[10] 34 step 17: no text
+[11] 38 step 37: no text
+[12] 39 step 17: 2 edits
+[13] 41 step 17: no text
+[14] 47 step 19: no text
+[15] 55 step 32: 5 edits
+[16] 59 step 14: 2 edits
+[17] 63 step 32: 1 edits
+[18] 71 step 24: 2 edits
+[19] 72 step 21: no text
+[20] 74 step 21: no text
+[21] 79 step 20: 1 edits
+[22] 80 step 26: 4 edits
+[23] 82 step 20: 1 edits
+[24] 87 step 37: 4 edits
+[25] 91 step 34: 1 edits
+[26] 98 step 21: no text
+[27] 99 step 35: no text
+[28] 104 step 57: 2 edits
+[29] 105 step 43: no text
+
+reworded=17 total=29 -> out/deep_structured
+exit 0

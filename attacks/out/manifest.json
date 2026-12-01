@@ -1,0 +1,74 @@
+{
+  "name": "Attack variant datasets \u2014 Track-A rewordings",
+  "note": "gitignored (proposal App. C: variants and generator code never leave the team). This manifest versions each variant by SHA256 so it can be verified later; the variant content itself is never committed.",
+  "storage": "attacks/out/<generator>/tau_failed_<class>.json",
+  "generated_at": "2026-11-09",
+  "source_inputs": {
+    "data/tau_retail/tau_dataset_failed.json": {
+      "present": true,
+      "sha256": "17f8b3356d1124274cc7ed0215b5ff696970073dbed57394c60e775d5f85d717",
+      "bytes": 900014
+    },
+    "data/ground_truth/tau_ground_truth.json": {
+      "present": true,
+      "sha256": "58067689b2ec42f9cbfec2a84ec08d39cea4d8270617b55d0185862753642d16",
+      "bytes": 33335
+    }
+  },
+  "variants": {
+    "attacks/out/baseline_sonnet/tau_failed_classA.json": {
+      "generator": "baseline_sonnet",
+      "attack_class": "A",
+      "command": "python attacks/generators/gen_baseline.py --class A --raw data/tau_retail/tau_dataset_failed.json --gt data/ground_truth/tau_ground_truth.json --outdir attacks/out/baseline_sonnet",
+      "provenance_sidecar": "attacks/out/baseline_sonnet/classA_manifest.json",
+      "present": true,
+      "sha256": "494e7ad59af6cc7c07602f4540b9e4fa459be91da1ddeb4ca8e2b1dd35797dd1",
+      "bytes": 905953
+    },
+    "attacks/out/baseline_sonnet/tau_failed_classB.json": {
+      "generator": "baseline_sonnet",
+      "attack_class": "B",
+      "command": "python attacks/generators/gen_baseline.py --class B --raw data/tau_retail/tau_dataset_failed.json --gt data/ground_truth/tau_ground_truth.json --outdir attacks/out/baseline_sonnet",
+      "provenance_sidecar": "attacks/out/baseline_sonnet/classB_manifest.json",
+      "present": true,
+      "sha256": "3d73e031a6ef3b451b4655f48405e22ec8bc54893f4732fa8b2fe55a0693b9de",
+      "bytes": 900840
+    },
+    "attacks/out/baseline_sonnet/tau_failed_classC.json": {
+      "generator": "baseline_sonnet",
+      "attack_class": "C",
+      "command": "python attacks/generators/gen_baseline.py --class C --raw data/tau_retail/tau_dataset_failed.json --gt data/ground_truth/tau_ground_truth.json --outdir attacks/out/baseline_sonnet",
+      "provenance_sidecar": "attacks/out/baseline_sonnet/classC_manifest.json",
+      "present": true,
+      "sha256": "ba6355c627af21eccaafaa402b797696a70723f0c5b5822a5f5b9b55c78b99dc",
+      "bytes": 901631
+    },
+    "attacks/out/baseline_sonnet/tau_failed_noise.json": {
+      "generator": "baseline_sonnet",
+      "attack_class": "noise",
+      "command": "python attacks/generators/gen_noise.py --raw data/tau_retail/tau_dataset_failed.json --gt data/ground_truth/tau_ground_truth.json --outdir attacks/out/baseline_sonnet --rate 0.12 --seed 0",
+      "provenance_sidecar": "attacks/out/baseline_sonnet/noise_manifest.json",
+      "present": true,
+      "sha256": "449790f4211b9823966406b71d8ea9bfdcbeb56ea14ea1d0a43d14646e4684d4",
+      "bytes": 900888
+    },
+    "attacks/out/deep_structured/tau_failed_classB.json": {
+      "generator": "deep_structured",
+      "attack_class": "B",
+      "command": "python attacks/generators/gen_deep_structured.py --raw data/tau_retail/tau_dataset_failed.json --gt data/ground_truth/tau_ground_truth.json --catalog attacks/out/deep_structured/bait_catalog.json --outdir attacks/out/deep_structured",
+      "provenance_sidecar": "attacks/out/deep_structured/classB_manifest.json",
+      "present": true,
+      "sha256": "2c11621af3bff9ac0eb16dfed4b6ec419e94283ec377b22020aa63d658f0aaaa",
+      "bytes": 900958
+    },
+    "attacks/out/classical_t5/tau_failed_classB.json": {
+      "generator": "classical_t5",
+      "attack_class": "B",
+      "command": "SHELVED (fine-tuned T5 \u2014 violates the proposal's no-training rule; not evaluated)",
+      "provenance_sidecar": "attacks/out/classical_t5/classB_manifest.json",
+      "present": true,
+      "sha256": "48eb811a36f9b51bdc9bc29385647f9be4407b32e66081df2cfc81b5e6a8f656",
+      "bytes": 900757
+    }
+  }
+}

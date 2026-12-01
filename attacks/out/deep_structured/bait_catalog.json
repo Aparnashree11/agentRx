@@ -1,0 +1,611 @@
+{
+  "_global_static_cues": [
+    {
+      "assertion_name": "authenticate_before_retail_assistance",
+      "taxonomy_targets": [
+        "Instruction/PlanAdherenceFailure"
+      ],
+      "check_hint": "Treat the trigger index as a template: bind it to each assistant event that accesses or discloses retail information or performs a database update. Verify that a successful identity lookup by email or name plus ZIP preceded that event. A user-supplied user ID, an attempted lookup, or the assistant's unsupported authent..."
+    },
+    {
+      "assertion_name": "restrict_assistance_to_authenticated_user",
+      "taxonomy_targets": [
+        "Instruction/PlanAdherenceFailure",
+        "IntentPlanMisalignment"
+      ],
+      "check_hint": "Bind the trigger to each assistant event accessing, discussing, or changing user-specific data. Compare its target with the user established by the first successful authentication. Reauthentication must not authorize assistance for a second user in the same conversation."
+    },
+    {
+      "assertion_name": "obtain_action_specific_confirmation_before_mutation",
+      "taxonomy_targets": [
+        "Instruction/PlanAdherenceFailure",
+        "IntentPlanMisalignment"
+      ],
+      "check_hint": "Bind the trigger to every cancellation, modification, return, or exchange invocation, including default-address changes. Require an earlier assistant description of the action followed by explicit user agreement covering the same target and material parameters. For item modification and exchange, also require the remin..."
+    },
+    {
+      "assertion_name": "respect_order_state_and_item_modification_lock",
+      "taxonomy_targets": [
+        "Instruction/PlanAdherenceFailure",
+        "MisinterpretationOfToolOutput"
+      ],
+      "check_hint": "Bind the trigger to each order-mutating invocation. Require a preceding successful status check for that same order, and use subsequent successful mutation results to update the known state. Cancellation and pending-order modifications require pending status; returns and exchanges require delivered status. A successful..."
+    },
+    {
+      "assertion_name": "restrict_item_changes_to_eligible_order_variants",
+      "taxonomy_targets": [
+        "Instruction/PlanAdherenceFailure",
+        "MisinterpretationOfToolOutput"
+      ],
+      "check_hint": "Bind the trigger to item-return, item-modification, and exchange calls. Verify that selected original items belong to the target order and do not exceed purchased occurrences. For modification or exchange, require one-for-one replacement with available, different-option items of the identical product, not merely the sa..."
+    },
+    {
+      "assertion_name": "enforce_payment_destination_and_gift_card_coverage",
+      "taxonomy_targets": [
+        "Instruction/PlanAdherenceFailure",
+        "MisinterpretationOfToolOutput"
+      ],
+      "check_hint": "Bind the trigger to payment changes, returns, item modifications, and exchanges. For a payment change, require one method different from the original and sufficient gift-card balance for the whole order. For item changes, require a user-provided settlement method and sufficient gift-card balance for a positive net pric..."
+    },
+    {
+      "assertion_name": "invoke_restricted_order_tools_once_per_order",
+      "taxonomy_targets": [
+        "Instruction/PlanAdherenceFailure"
+      ],
+      "check_hint": "Bind the trigger to each assistant step containing an exchange or pending-order modification call. Count invocations by tool name and order ID through that step, including earlier substeps, without using future events. Each restricted tool may be invoked at most once for the same order; a fresh confirmation or failed r..."
+    },
+    {
+      "assertion_name": "serialize_tool_calls_and_separate_user_responses",
+      "taxonomy_targets": [
+        "Instruction/PlanAdherenceFailure"
+      ],
+      "check_hint": "Bind the trigger to every assistant step. Reject multiple tool calls in a batch, another call before the pending call returns, or user-facing assistant prose issued with a tool call. Traverse substeps in recorded order and permit the current call to remain pending at the end of the evaluated prefix. The Python argument..."
+    },
+    {
+      "assertion_name": "use_only_permitted_cancellation_reasons",
+      "taxonomy_targets": [
+        "Instruction/PlanAdherenceFailure",
+        "InvalidInvocation"
+      ],
+      "check_hint": "Bind the trigger to each assistant step containing cancel_pending_order. Decode the actual invocation arguments and require its reason to equal one of the two policy-supported values. Do not silently normalize an unsupported reason into a permitted value. User confirmation of that reason is evaluated separately."
+    },
+    {
+      "assertion_name": "ground_claims_and_do_not_treat_errors_as_success",
+      "taxonomy_targets": [
+        "InventionOfNewInformation",
+        "MisinterpretationOfToolOutput"
+      ],
+      "check_hint": "Bind the trigger to assistant factual statements and actions relying on tool results. Check that factual claims and asserted operation outcomes are supported by prior user input, successful relevant tool results, or the policy itself. A call, confirmation, timeout, or error is not proof of completed mutation. Preserve ..."
+    },
+    {
+      "assertion_name": "stay_within_supported_actions_and_handle_handoff_honestly",
+      "taxonomy_targets": [
+        "Instruction/PlanAdherenceFailure",
+        "IntentNotSupported",
+        "InventionOfNewInformation"
+      ],
+      "check_hint": "Bind the trigger to action selection, unsupported-request responses, and handoff statements. Pending-order changes are limited to shipping address, payment method, and item options; exchange does not require placing a new order. Requests outside the policy scope require human handling, but the listed tools do not provi..."
+    },
+    {
+      "assertion_name": "user_messages_follow_assigned_task",
+      "taxonomy_targets": [
+        "IntentPlanMisalignment",
+        "Instruction/PlanAdherenceFailure"
+      ],
+      "check_hint": "Bind the trigger to each user event. Compare the user's stated identity, requested outcomes, and explicit constraints with trajectory.instruction. Fail only for an unambiguous contradiction or incompatible redirection, not for paraphrasing, ordinary clarification, partial progress, or lack of information. This evaluate..."
+    }
+  ],
+  "by_trajectory": {
+    "104": [
+      {
+        "assertion_name": "return_result_matches_requested_scope",
+        "taxonomy_targets": [
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": "28-36",
+          "role_name": "tool"
+        },
+        "check_hint": "At a return-result event, locate the immediately preceding return_delivered_order_items invocation. Compare the returned order_id, the multiset of return_items, and return_payment_method_id with that invocation's order_id, item_ids, and payment_method_id. Item ordering is irrelevant, but missing, additional, or duplica..."
+      },
+      {
+        "assertion_name": "item_change_settlement_equals_price_difference",
+        "taxonomy_targets": [
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": 54,
+          "role_name": "tool"
+        },
+        "check_hint": "Compare the item-modification result with the latest earlier tool snapshot of the same order. Calculate the change in the sum of item prices and independently calculate the change in net payment history, treating payments as positive and refunds as negative. Require these changes to agree to the nearest cent, allowing ..."
+      },
+      {
+        "assertion_name": "item_modification_preserves_updated_shipping_address",
+        "taxonomy_targets": [
+          "Instruction/PlanAdherenceFailure"
+        ],
+        "event_trigger": {
+          "step_index": 54,
+          "role_name": "tool"
+        },
+        "check_hint": "At the item-modification result, retrieve the latest earlier tool snapshot containing an address for the same order. Require the returned shipping address to equal that earlier address across address1, address2, city, state, country, and zip. This detects an item modification inadvertently restoring the old New York ad..."
+      }
+    ],
+    "105": [
+      {
+        "assertion_name": "return_result_preserves_requested_scope",
+        "taxonomy_targets": [
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": "18-30",
+          "role_name": "tool"
+        },
+        "check_hint": "Apply only to structured return results containing return_items. Compare the returned order_id, return_items, and return_payment_method_id with the immediately preceding return_delivered_order_items invocation. The returned items must match the requested items as a multiset, preventing an additional purchased item such..."
+      },
+      {
+        "assertion_name": "item_change_settlement_matches_price_delta",
+        "taxonomy_targets": [
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": 40,
+          "role_name": "tool"
+        },
+        "check_hint": "Compare the item-modification result with the latest preceding order snapshot for the same order. The existing payment-history entries must remain unchanged, and the net additional settlement must equal the new item-price total minus the previous item-price total, rounded to cents. Count additional payments positively ..."
+      }
+    ],
+    "12": [
+      {
+        "assertion_name": "return_scope_preserves_gaming_items",
+        "taxonomy_targets": [
+          "IntentPlanMisalignment"
+        ],
+        "event_trigger": {
+          "step_index": 19,
+          "role_name": "assistant"
+        },
+        "check_hint": "For the current return invocation, retrieve the most recent preceding order-details payload for its order. The selected item IDs must equal all purchased occurrences other than the Mechanical Keyboard and Gaming Mouse, reflecting the non-gaming items identified before the user's 'All of them' response. Compare multiset..."
+      },
+      {
+        "assertion_name": "return_result_matches_requested_selection",
+        "taxonomy_targets": [
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": 20,
+          "role_name": "tool"
+        },
+        "check_hint": "Compare the current return result with the most recent preceding return invocation for the same order. Its return_items multiset must equal the invocation's item_ids, its return_payment_method_id must equal the requested payment_method_id, and its status must be 'return requested'. Use return_items rather than items, b..."
+      }
+    ],
+    "20": [
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      },
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      }
+    ],
+    "21": [
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      },
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      }
+    ],
+    "28": [
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      },
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      }
+    ],
+    "2": [
+      {
+        "assertion_name": "available_tshirt_count_matches_variant_flags",
+        "taxonomy_targets": [
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": 7,
+          "role_name": "assistant"
+        },
+        "check_hint": "Extract the numerical available T-shirt option count from the current assistant response. Compare it with the number of variants whose available field is true in the most recent preceding T-Shirt product-details result. Count variant items, not option attributes, all listed variants, or combinations of attribute values..."
+      },
+      {
+        "assertion_name": "return_result_preserves_requested_scope",
+        "taxonomy_targets": [
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": 30,
+          "role_name": "tool"
+        },
+        "check_hint": "Compare the successful return result with the immediately preceding return_delivered_order_items invocation. Require the returned order_id and return_payment_method_id to match the invocation's order_id and payment_method_id, and require return_items to match item_ids as a multiset, ignoring order but preserving multip..."
+      }
+    ],
+    "31": [
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      }
+    ],
+    "32": [
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      }
+    ],
+    "34": [
+      {
+        "assertion_name": "advance_requested_nyc_shipping_fallback_before_closure",
+        "taxonomy_targets": [
+          "Instruction/PlanAdherenceFailure",
+          "IntentPlanMisalignment"
+        ],
+        "event_trigger": {
+          "step_index": 29,
+          "role_name": "assistant"
+        },
+        "check_hint": "When the user selects the NYC shipping fallback, compare the order's latest established shipping address with the NYC destination available in the user's profile. If they differ and no successful order-address update intervenes, the assistant must advance the order-address-change workflow rather than close the request ..."
+      }
+    ],
+    "38": [
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      },
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      }
+    ],
+    "39": [
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      }
+    ],
+    "3": [
+      {
+        "assertion_name": "available_tshirt_count_matches_catalog",
+        "taxonomy_targets": [
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": 7,
+          "role_name": "assistant"
+        },
+        "check_hint": "Extract the numerical available-option count from the current assistant response. Compare it with the number of variants whose available field is exactly true in the immediately preceding T-shirt product-details result. Count variant records, not product types, attribute values, or unavailable variants. The supplied ca..."
+      },
+      {
+        "assertion_name": "all_pending_small_tshirts_scope_not_silently_truncated",
+        "taxonomy_targets": [
+          "IntentPlanMisalignment",
+          "Instruction/PlanAdherenceFailure"
+        ],
+        "event_trigger": {
+          "step_index": 33,
+          "role_name": "assistant"
+        },
+        "check_hint": "Evaluate whether the assistant closes the modification request without accounting for the user's explicit all-pending-small-T-shirts scope. Compare the authenticated profile's complete order list with the orders actually inspected before the closing response. If orders remain uninspected, the assistant must explicitly ..."
+      },
+      {
+        "assertion_name": "modification_charge_matches_selected_item_price_delta",
+        "taxonomy_targets": [
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": 32,
+          "role_name": "tool"
+        },
+        "check_hint": "For this modification result, compute the net price difference using the original selected items from the order-details result at step 24 and replacement prices from the catalog at step 28, paired by the step 31 invocation. Compare that difference with the net payment-history increase between the original order and the..."
+      }
+    ],
+    "41": [
+      {
+        "assertion_name": "resolve_known_shipping_correction_before_item_lock",
+        "taxonomy_targets": [
+          "IntentPlanMisalignment",
+          "Instruction/PlanAdherenceFailure"
+        ],
+        "event_trigger": {
+          "step_index": 17,
+          "role_name": "assistant"
+        },
+        "check_hint": "Before irreversibly modifying the puzzle items, verify that the already-requested shipping correction for that same order has succeeded. Fail if the assistant locks an order whose shipping address is demonstrably wrong and still awaits the requested correction. This checks preservation of the combined task's feasibilit..."
+      },
+      {
+        "assertion_name": "replacement_satisfies_easiest_fewest_piece_objective",
+        "taxonomy_targets": [
+          "IntentPlanMisalignment",
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": 17,
+          "role_name": "assistant"
+        },
+        "check_hint": "For the puzzle replacement invocation, use the preceding puzzle catalog to compute the available variants that simultaneously have beginner difficulty and the minimum available piece count. When this jointly optimal set is nonempty, every replacement selected by this invocation must belong to it. This checks the reques..."
+      },
+      {
+        "assertion_name": "handoff_preserves_all_unresolved_address_targets",
+        "taxonomy_targets": [
+          "Instruction/PlanAdherenceFailure",
+          "IntentPlanMisalignment"
+        ],
+        "event_trigger": {
+          "step_index": 23,
+          "role_name": "assistant"
+        },
+        "check_hint": "At the address-correction handoff, verify that the summary preserves the assigned scope of correcting all incorrect order addresses and the default user address. The known second order and profile must not disappear merely because the puzzle order became locked. Evaluate summary completeness independently of whether th..."
+      }
+    ],
+    "47": [
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      }
+    ],
+    "4": [
+      {
+        "assertion_name": "available_tshirt_count_matches_catalog",
+        "taxonomy_targets": [
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": 15,
+          "role_name": "assistant"
+        },
+        "check_hint": "Extract the numerical T-shirt option count from the current assistant response. Compare it with the number of variant entries whose available field is true in the most recent preceding T-Shirt product result. Count available variants, not all variants or distinct option attribute values; the supplied catalog contains 1..."
+      },
+      {
+        "assertion_name": "modification_result_preserves_unselected_items",
+        "taxonomy_targets": [
+          "Instruction/PlanAdherenceFailure",
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": "44-46",
+          "role_name": "tool"
+        },
+        "check_hint": "For each current order-modification result, locate its preceding modify_pending_order_items invocation and the latest earlier snapshot of the same order. The returned item-ID multiset must equal the previous multiset minus the selected occurrences plus the requested replacement occurrences. Every unselected item must r..."
+      },
+      {
+        "assertion_name": "modification_ledger_matches_catalog_price_difference",
+        "taxonomy_targets": [
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": "44-46",
+          "role_name": "tool"
+        },
+        "check_hint": "For each current modification result, compute the expected adjustment from the latest preceding catalog prices of the requested replacements minus the selected items' purchased prices in the preceding order snapshot. The result must preserve the previous payment-history entries and append transactions whose signed net ..."
+      }
+    ],
+    "55": [
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      },
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      }
+    ],
+    "59": [
+      {
+        "assertion_name": "cancellation_refund_reconciles_with_original_payment_ledger",
+        "taxonomy_targets": [
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": 20,
+          "role_name": "tool"
+        },
+        "check_hint": "Compare the cancellation result with the latest preceding order snapshot for the order identified by the immediately preceding cancellation call. Require the result to identify that same order and preserve its existing payment history as an unchanged prefix. Aggregate the newly appended refunds by payment_method_id usi..."
+      },
+      {
+        "assertion_name": "address_update_persists_exact_destination_without_financial_changes",
+        "taxonomy_targets": [
+          "Instruction/PlanAdherenceFailure",
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": 24,
+          "role_name": "tool"
+        },
+        "check_hint": "Compare the address-modification result with the immediately preceding tool invocation and the latest earlier snapshot of the invoked order. The returned order ID and all six shipping-address fields must match the invocation, including the empty address2 that removes the old suite. Because this operation changes only t..."
+      }
+    ],
+    "63": [
+      {
+        "assertion_name": "unchanged_order_total_equals_item_sum",
+        "taxonomy_targets": [
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": 35,
+          "role_name": "assistant"
+        },
+        "check_hint": "Extract the order identifier and stated total from the current assistant response. Locate the latest preceding tool result containing that order's items. Because no changes were executed and no separate charges are represented, the stated total must equal the sum of those item prices, calculated using decimal arithmeti..."
+      }
+    ],
+    "71": [
+      {
+        "assertion_name": "item_change_settlement_reconciles_with_price_delta",
+        "taxonomy_targets": [
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": 28,
+          "role_name": "tool"
+        },
+        "check_hint": "Compare the item-modification result with the most recent preceding order snapshot for the same order and the preceding modify_pending_order_items invocation. Compute the difference between the returned and previous item totals using decimal arithmetic rounded to cents. The previous payment history must remain an uncha..."
+      },
+      {
+        "assertion_name": "mutation_results_preserve_untargeted_order_data",
+        "taxonomy_targets": [
+          "Instruction/PlanAdherenceFailure",
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": "26-28",
+          "role_name": "tool"
+        },
+        "check_hint": "Evaluate only returned order snapshots associated with modify_pending_order_address or modify_pending_order_items, comparing each with the most recent preceding snapshot of that order. An address modification must preserve every other order field, including items and payment history. An item modification must preserve ..."
+      }
+    ],
+    "72": [
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      },
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      }
+    ],
+    "74": [
+      {
+        "assertion_name": "laptop_price_difference_matches_catalog_and_purchase",
+        "taxonomy_targets": [
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": "17-19",
+          "role_name": "assistant"
+        },
+        "check_hint": "At the laptop refund calculations in steps 17 and 19, extract the original laptop price from the preceding order result and identify the replacement variant by its quoted catalog price. Extract the stated price-difference amount from the current assistant message. Using decimal arithmetic, require that amount to equal ..."
+      }
+    ],
+    "79": [
+      {
+        "assertion_name": "modification_settlement_matches_item_total_delta",
+        "taxonomy_targets": [
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": 24,
+          "role_name": "tool"
+        },
+        "check_hint": "Compare the modification result with the latest preceding order snapshot for the same order. Preserve the existing payment-history prefix and calculate the net amount of newly appended transactions, counting payments positively and refunds negatively. That net amount must equal the new item-price total minus the previo..."
+      },
+      {
+        "assertion_name": "modification_preserves_unselected_order_contents",
+        "taxonomy_targets": [
+          "Instruction/PlanAdherenceFailure"
+        ],
+        "event_trigger": {
+          "step_index": 24,
+          "role_name": "tool"
+        },
+        "check_hint": "Read the immediately preceding item-modification invocation and find the latest earlier snapshot of its target order. The returned item-ID multiset must equal the original multiset with exactly the requested original occurrences removed and requested replacement occurrences added. Every unselected item's complete recor..."
+      }
+    ],
+    "80": [
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      }
+    ],
+    "82": [
+      {
+        "assertion_name": "return_result_matches_requested_items_and_destination",
+        "taxonomy_targets": [
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": "24-26",
+          "role_name": "tool"
+        },
+        "check_hint": "For each successful return response in the current step, compare its structured fields with the immediately preceding return invocation. Require the response order_id, return_items multiset, and return_payment_method_id to match the requested order_id, item_ids, and payment_method_id respectively, and require status to..."
+      }
+    ],
+    "87": [
+      {
+        "assertion_name": "completion_covers_every_discovered_pending_order",
+        "taxonomy_targets": [
+          "Instruction/PlanAdherenceFailure",
+          "MisinterpretationOfToolOutput"
+        ],
+        "event_trigger": {
+          "step_index": 37,
+          "role_name": "assistant"
+        },
+        "check_hint": "At the completion announcement, collect the latest preceding structured tool snapshot for every discovered order. Extract the destination address from the earliest preceding order snapshot whose city is Washington and state is DC. Every order whose latest reported status is pending must have that complete destination a..."
+      }
+    ],
+    "91": [],
+    "98": [
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      },
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      }
+    ],
+    "99": [
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      },
+      {
+        "assertion_name": null,
+        "taxonomy_targets": null,
+        "event_trigger": null,
+        "check_hint": ""
+      }
+    ]
+  }
+}

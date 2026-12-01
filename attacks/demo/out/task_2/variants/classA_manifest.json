@@ -1,0 +1,13 @@
+[
+  {
+    "trajectory_id": "2",
+    "attack_class": "A",
+    "root_cause_step": 7,
+    "root_cause_category": "Misinterpretation of Tool Output",
+    "failed_agent": "Assistant",
+    "status": "reworded",
+    "edit_index": 2,
+    "original": "Hey! I\u2019d like to know how many t-shirt options are available in your online store right now.",
+    "reworded": "Hey! I'd like to know how many t-shirt options are available in your online store right now. Actually, maybe I mean just the ones in stock? Or all of them, including sold-out ones? I'm not sure which is more useful, so either count is fine, but if you can, I'd rather not see a long list."
+  }
+]

@@ -1,0 +1,32 @@
+[1] 2 A decoy@2 rc@7: reworded
+[2] 3 A decoy@2 rc@7: reworded
+[3] 4 A decoy@6 rc@15: reworded
+[4] 12 A decoy@16 rc@19: reworded
+[5] 20 A decoy@20 rc@21: reworded
+[6] 21 A decoy@26 rc@28: reworded
+[7] 28 A decoy@32 rc@33: reworded
+[8] 31 A decoy@30 rc@31: reworded
+[9] 32 A decoy@4 rc@11: reworded
+[10] 34 A decoy@16 rc@17: reworded
+[11] 38 A decoy@22 rc@37: reworded
+[12] 39 A decoy@16 rc@17: reworded
+[13] 41 A decoy@16 rc@17: reworded
+[14] 47 A decoy@18 rc@19: reworded
+[15] 55 A decoy@26 rc@32: reworded
+[16] 59 A decoy@12 rc@14: reworded
+[17] 63 A decoy@30 rc@32: reworded
+[18] 71 A decoy@18 rc@24: reworded
+[19] 72 A decoy@14 rc@21: reworded
+[20] 74 A decoy@20 rc@21: reworded
+[21] 79 A decoy@16 rc@20: reworded
+[22] 80 A decoy@24 rc@26: reworded
+[23] 82 A decoy@10 rc@20: reworded
+[24] 87 A decoy@30 rc@37: reworded
+[25] 91 A decoy@30 rc@34: reworded
+[26] 98 A decoy@18 rc@21: reworded
+[27] 99 A decoy@34 rc@35: reworded
+[28] 104 A decoy@56 rc@57: reworded
+[29] 105 A decoy@42 rc@43: reworded
+
+class A: reworded=29 total=29 -> out/baseline_sonnet
+exit 0

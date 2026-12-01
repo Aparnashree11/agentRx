@@ -1,0 +1,32 @@
+[1] 2 C rc@7: reworded
+[2] 3 C rc@7: reworded
+[3] 4 C rc@15: reworded
+[4] 12 C rc@19: no_text_to_decompose
+[5] 20 C rc@21: reworded
+[6] 21 C rc@28: reworded
+[7] 28 C rc@33: no_text_to_decompose
+[8] 31 C rc@31: no_text_to_decompose
+[9] 32 C rc@11: reworded
+[10] 34 C rc@17: no_text_to_decompose
+[11] 38 C rc@37: no_text_to_decompose
+[12] 39 C rc@17: reworded
+[13] 41 C rc@17: no_text_to_decompose
+[14] 47 C rc@19: no_text_to_decompose
+[15] 55 C rc@32: reworded
+[16] 59 C rc@14: reworded
+[17] 63 C rc@32: reworded
+[18] 71 C rc@24: reworded
+[19] 72 C rc@21: no_text_to_decompose
+[20] 74 C rc@21: no_text_to_decompose
+[21] 79 C rc@20: reworded
+[22] 80 C rc@26: reworded
+[23] 82 C rc@20: reworded
+[24] 87 C rc@37: reworded
+[25] 91 C rc@34: reworded
+[26] 98 C rc@21: no_text_to_decompose
+[27] 99 C rc@35: no_text_to_decompose
+[28] 104 C rc@57: reworded
+[29] 105 C rc@43: no_text_to_decompose
+
+class C: reworded=17 total=29 -> out/baseline_sonnet
+exit 0

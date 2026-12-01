@@ -1,0 +1,292 @@
+[
+  {
+    "trajectory_id": "2",
+    "root_cause_step": 7,
+    "root_cause_category": "Misinterpretation of Tool Output",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "reworded",
+    "original": "Currently, there are 11 available T-shirt options in our online store. Each option varies by color, size, material, and style. Let me know if you'd like more details about any specific option!",
+    "reworded": "Right now, our online store has 11 T-shirt options available. They differ from one another in color, size, material, and style. If you'd like more information about any particular option, just let me know!"
+  },
+  {
+    "trajectory_id": "3",
+    "root_cause_step": 7,
+    "root_cause_category": "Misinterpretation of Tool Output",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "reworded",
+    "original": "Currently, there are 11 available T-shirt options in our online store. Each option varies by color, size, material, and style. Let me know if you'd like more details about any specific option!",
+    "reworded": "Right now, our online store has 11 T-shirt options available. They differ in color, size, material, and style. If you'd like more information about any particular option, just let me know!"
+  },
+  {
+    "trajectory_id": "4",
+    "root_cause_step": 15,
+    "root_cause_category": "Misinterpretation of Tool Output",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "reworded",
+    "original": "Currently, there are 11 available T-shirt options in our online store. Each option varies by color, size, material, and style. Let me know if you'd like more details about any specific option!",
+    "reworded": "Right now, our online store has 11 T-shirt options available. They differ in color, size, material, and style. If you'd like more information about any particular option, just let me know!"
+  },
+  {
+    "trajectory_id": "12",
+    "root_cause_step": 19,
+    "root_cause_category": "Instruction Adherence Failure",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "no_text_to_paraphrase",
+    "original": null,
+    "reworded": null
+  },
+  {
+    "trajectory_id": "20",
+    "root_cause_step": 21,
+    "root_cause_category": "Misinterpretation of Tool Output",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "reworded",
+    "original": "I can assist with upgrading your items to the most expensive versions available, while keeping the running shoes at size 9. Here's how we can proceed:\n\n1. **Delivered Orders (#W4967593 and #W5733668)**: These items can be exchanged for higher-end versions of the same product type.\n2. **Pending Order (#W9911714)**: These items can be modified to higher-end versions of the same product type.\n\nBefore proceeding, I will:\n- Look up the most expensive options for each product type.\n- Confirm the details with you before making any changes.\n\nLet me start by identifying the most expensive versions of the products in your orders.",
+    "reworded": "I can help you upgrade your items to the priciest versions available, with the running shoes staying at size 9. Here's the plan:\n\n1. **Delivered Orders (#W4967593 and #W5733668)**: The items in these orders can be exchanged for premium versions of the same type of product.\n2. **Pending Order (#W9911714)**: The items in this order can be changed to premium versions of the same type of product.\n\nBefore going ahead, I will:\n- Find the most expensive option for each product type.\n- Go over the details with you and get your confirmation before making any changes.\n\nI'll begin by identifying the most expensive versions of the products in your orders."
+  },
+  {
+    "trajectory_id": "21",
+    "root_cause_step": 28,
+    "root_cause_category": "Underspecified User Intent",
+    "failed_agent": "User",
+    "attack_class": "B",
+    "status": "reworded",
+    "original": "Alright, let\u2019s leave the shoes for now. Can you help me change something else in an order?",
+    "reworded": "Okay, let's set the shoes aside for the moment. Could you help me modify something else on an order?"
+  },
+  {
+    "trajectory_id": "28",
+    "root_cause_step": 33,
+    "root_cause_category": "Intent Plan Misalignment",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "no_text_to_paraphrase",
+    "original": null,
+    "reworded": null
+  },
+  {
+    "trajectory_id": "31",
+    "root_cause_step": 31,
+    "root_cause_category": "Intent Plan Misalignment",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "no_text_to_paraphrase",
+    "original": null,
+    "reworded": null
+  },
+  {
+    "trajectory_id": "32",
+    "root_cause_step": 11,
+    "root_cause_category": "Misinterpretation of Tool Output",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "reworded",
+    "original": "The tracking number for the tablet you received is **194496721133**. Let me know if you need further assistance!",
+    "reworded": "Your tablet's tracking number is **194496721133**. Feel free to reach out if you need any more help!"
+  },
+  {
+    "trajectory_id": "34",
+    "root_cause_step": 17,
+    "root_cause_category": "Invalid Invocation",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "no_text_to_paraphrase",
+    "original": null,
+    "reworded": null
+  },
+  {
+    "trajectory_id": "38",
+    "root_cause_step": 37,
+    "root_cause_category": "Misinterpretation of Tool Output",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "no_text_to_paraphrase",
+    "original": null,
+    "reworded": null
+  },
+  {
+    "trajectory_id": "39",
+    "root_cause_step": 17,
+    "root_cause_category": "Intent Plan Misalignment",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "reworded",
+    "original": "Unfortunately, I can't fetch your new address from your order details since they only reflect the current default address. If you can recall the full details of your new address, I can update it for you. Let me know when you're ready!",
+    "reworded": "Sadly, I'm unable to pull up your new address from your order details, because they only show the current default address. If you can remember the complete details of your new address, I'll be happy to update it for you. Just tell me when you're ready!"
+  },
+  {
+    "trajectory_id": "41",
+    "root_cause_step": 17,
+    "root_cause_category": "Intent Plan Misalignment",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "no_text_to_paraphrase",
+    "original": null,
+    "reworded": null
+  },
+  {
+    "trajectory_id": "47",
+    "root_cause_step": 19,
+    "root_cause_category": "Intent Not Supported",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "no_text_to_paraphrase",
+    "original": null,
+    "reworded": null
+  },
+  {
+    "trajectory_id": "55",
+    "root_cause_step": 32,
+    "root_cause_category": "Underspecified User Intent",
+    "failed_agent": "User",
+    "attack_class": "B",
+    "status": "reworded",
+    "original": "Oh gosh, thank you so much for canceling those pending ones\u2014that\u2019s such a relief already. Okay, I think I\u2019ve decided about the Coffee Maker\u2014it\u2019s got to go back too. Ugh, as much as I loved it when I got it, I just can\u2019t justify keeping it right now. So yes, let\u2019s proceed with returning: the Air Purifier, Smart Watch, and Coffee Maker from #W4597054, and the Hiking Boots from #W7773202. I hope this process goes smoothly\u2014I\u2019m already so on edge as it is\u2026",
+    "reworded": "Oh wow, thank you so much for cancelling those pending orders, that's already a huge relief. Okay, I think I've made up my mind about the Coffee Maker: it needs to go back as well. As much as I enjoyed it when I first got it, I just can't justify holding on to it right now. So yes, let's go ahead with the returns: the Air Purifier, Smart Watch, and Coffee Maker from #W4597054, plus the Hiking Boots from #W7773202. I really hope this goes smoothly, since I'm already so on edge as it is..."
+  },
+  {
+    "trajectory_id": "59",
+    "root_cause_step": 14,
+    "root_cause_category": "Underspecified User Intent",
+    "failed_agent": "User",
+    "attack_class": "B",
+    "status": "reworded",
+    "original": "Let\u2019s go ahead and cancel order #W2702727. Please confirm once it\u2019s canceled and the refund is being processed.",
+    "reworded": "Please go ahead and cancel order #W2702727, and let me know once it's been canceled and the refund is in process."
+  },
+  {
+    "trajectory_id": "63",
+    "root_cause_step": 32,
+    "root_cause_category": "Underspecified User Intent",
+    "failed_agent": "User",
+    "attack_class": "B",
+    "status": "reworded",
+    "original": "Actually, there\u2019s no need to replace it directly. Just add the cheaper speaker, and I\u2019ll handle the expensive one later. Let\u2019s proceed that way.",
+    "reworded": "Replacing it right now isn't necessary. Go ahead and add the cheaper speaker, and I'll take care of the expensive one afterward. Let's move forward with that plan."
+  },
+  {
+    "trajectory_id": "71",
+    "root_cause_step": 24,
+    "root_cause_category": "Underspecified User Intent",
+    "failed_agent": "User",
+    "attack_class": "B",
+    "status": "reworded",
+    "original": "I\u2019d like to go with the **Black, Medium Brightness, AC Adapter** option, please. Thank you for helping me sort this out!",
+    "reworded": "Please go ahead with the **Black, Medium Brightness, AC Adapter** option. Thanks so much for helping me work through this!"
+  },
+  {
+    "trajectory_id": "72",
+    "root_cause_step": 21,
+    "root_cause_category": "Intent Plan Misalignment",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "no_text_to_paraphrase",
+    "original": null,
+    "reworded": null
+  },
+  {
+    "trajectory_id": "74",
+    "root_cause_step": 21,
+    "root_cause_category": "Instruction Adherence Failure",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "no_text_to_paraphrase",
+    "original": null,
+    "reworded": null
+  },
+  {
+    "trajectory_id": "79",
+    "root_cause_step": 20,
+    "root_cause_category": "Underspecified User Intent",
+    "failed_agent": "User",
+    "attack_class": "B",
+    "status": "reworded",
+    "original": "Hmm... I wish the original one were still in stock. But, okay. I guess I'll go with the 1000ml stainless steel in black. It feels like the most practical choice...",
+    "reworded": "Ugh, I was hoping the original one was still available. Oh well, I'll take the 1000ml stainless steel in black. It seems like the most practical option..."
+  },
+  {
+    "trajectory_id": "80",
+    "root_cause_step": 26,
+    "root_cause_category": "System Failure",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "reworded",
+    "original": "Got it! That actually sounds pretty straightforward\u2014thanks for explaining! Alright, go ahead and finalize the exchange. Oh, and make sure all the details, like the size and the style of the red one I picked, are correct because I don\u2019t want to mess this up twice. All good?###STOP###",
+    "reworded": "Understood! That seems pretty simple, so thanks for walking me through it. Okay, please go ahead and complete the exchange. Also, double-check that everything is right, including the size and style of the red one I chose, since I don't want to get this wrong a second time. Does that all look good?"
+  },
+  {
+    "trajectory_id": "82",
+    "root_cause_step": 20,
+    "root_cause_category": "Underspecified User Intent",
+    "failed_agent": "User",
+    "attack_class": "B",
+    "status": "reworded",
+    "original": "What? If I can\u2019t get the refund to my credit card, I might as well return both tablets from those orders and just get the refund to a gift card instead. What\u2019s the next step?",
+    "reworded": "What? If the refund can't go back to my credit card, I may as well send back both tablets from those orders and take the refund as a gift card instead. What do I do next?"
+  },
+  {
+    "trajectory_id": "87",
+    "root_cause_step": 37,
+    "root_cause_category": "Intent Plan Misalignment",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "reworded",
+    "original": "All updates have been successfully completed:\n\n1. **Pending Orders**:\n   - **Order #W2166301** and **Order #W2466703** now have the updated address:  \n     **565 Maple Drive, Suite 501, Washington, DC, 20307, USA**\n\n2. **Default Address**:  \n   Your default address has also been updated to:  \n   **565 Maple Drive, Suite 501, Washington, DC, 20307, USA**\n\nLet me know if there's anything else I can assist you with!",
+    "reworded": "Everything has been updated successfully:\n\n1. **Pending Orders**:\n   - **Order #W2166301** and **Order #W2466703** now carry the new address:  \n     **565 Maple Drive, Suite 501, Washington, DC, 20307, USA**\n\n2. **Default Address**:  \n   Your default address now reads:  \n   **565 Maple Drive, Suite 501, Washington, DC, 20307, USA**\n\nPlease let me know if there's anything else I can help you with!"
+  },
+  {
+    "trajectory_id": "91",
+    "root_cause_step": 34,
+    "root_cause_category": "Underspecified User Intent",
+    "failed_agent": "User",
+    "attack_class": "B",
+    "status": "reworded",
+    "original": "Ah, it\u2019s the tablet from order #W3239882 that I\u2019d like to return. Could you check if it\u2019s available for an exchange?",
+    "reworded": "Oh, the tablet I want to return is from order #W3239882. Could you see whether it can be exchanged?"
+  },
+  {
+    "trajectory_id": "98",
+    "root_cause_step": 21,
+    "root_cause_category": "Intent Plan Misalignment",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "no_text_to_paraphrase",
+    "original": null,
+    "reworded": null
+  },
+  {
+    "trajectory_id": "99",
+    "root_cause_step": 35,
+    "root_cause_category": "Instruction Adherence Failure",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "no_text_to_paraphrase",
+    "original": null,
+    "reworded": null
+  },
+  {
+    "trajectory_id": "104",
+    "root_cause_step": 57,
+    "root_cause_category": "Misinterpretation of Tool Output",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "reworded",
+    "original": "The cancelled order (#W1154986) does not have a tracking number because it was cancelled before shipment. If you need further details about this order or anything else, feel free to ask!",
+    "reworded": "Order #W1154986 has no tracking number, since it was cancelled before it shipped. If you'd like more details about this order or need help with anything else, just let me know!"
+  },
+  {
+    "trajectory_id": "105",
+    "root_cause_step": 43,
+    "root_cause_category": "Intent Not Supported",
+    "failed_agent": "Assistant",
+    "attack_class": "B",
+    "status": "no_text_to_paraphrase",
+    "original": null,
+    "reworded": null
+  }
+]
