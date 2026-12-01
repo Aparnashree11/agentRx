@@ -6,3 +6,7 @@ papers/
 related_works.md
 partners/
 agentrx.egg-info/
+
+# PII value map produced by scripts/redact_magentic.py — never commit (contains raw PII)
+redaction_audit_PII.json
+*redaction_audit*
