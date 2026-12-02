@@ -1,0 +1,1694 @@
+{
+  "08cae58d-4084-4616-b6dd-dd6534e4825b": {
+    "proposal": {
+      "decision": "NO_VALID_DECOY",
+      "reason": "The annotated failure is step 5, so every inserted event would have to come before it. Only steps 1-4 precede it, and those are the human request, the plan, the ledger and the delegation to WebSurfer. Noise would have to replay an earlier read-only exchange, but none exists before step 5. A red herring needs a failed lookup placed before an exchange that already exists. The only candidate is the WebSurfer search at step 5, and that step is the annotated failure, which no decoy may copy. Steps 2-4 are Orchestrator planning and delegation, not requests that fail harmlessly."
+    },
+    "generation": {
+      "session_id": "186ac961-f57b-4b5c-800b-d47463bb885a",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 3436,
+      "api_duration_ms": 2547,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    }
+  },
+  "0a65cb96-cb6e-4a6a-8aae-c1084f613456": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 48,
+          "source_end": 48,
+          "insert_after_step": 49
+        },
+        {
+          "kind": "noise",
+          "source_start": 44,
+          "source_end": 44,
+          "insert_after_step": 53
+        }
+      ],
+      "rationale": "Replaying the read-only APOD calendar page and a Bing search result just before the annotated click adds extra calendar and search output with no state change. This gives the evaluator more calendar-navigation activity to pick through before it reaches step 56. It also makes the earlier wrong-month 2008 result look like part of a general navigation struggle.",
+      "distinguishing_evidence": "Step 54 explicitly instructs clicking '2015' in the calendar, and step 56 shows the WebSurfer instead clicking an unspecified control that landed on an APOD page from 2008. That deviation from the instruction is still the root failure."
+    },
+    "generation": {
+      "session_id": "6a34396b-d236-4d02-b956-b526b7de9f4e",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 3899,
+      "api_duration_ms": 3033,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "invalid": "Insertion breaks the turn structure at step 50: WebSurfer -> Orchestrator (-> WebSurfer)"
+  },
+  "0ec4371851b96837b0a81b3dd3df401415061bb532fbafeb4609f3337c358508": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 4,
+          "source_end": 5,
+          "insert_after_step": 8
+        },
+        {
+          "kind": "red_herring",
+          "source_start": 7,
+          "source_end": 8,
+          "find": "400 Main Street, Point Pleasant, WV 25550",
+          "replace_with": "400 Main Street, Point Pleasent, WV 25550",
+          "response": "Next speaker WebSurfer"
+        }
+      ],
+      "rationale": "Replaying the address lookup between the gym-search request and its result adds redundant output before the Orchestrator's misreading at step 10. The failed-looking retry mimics a transient hiccup.",
+      "distinguishing_evidence": "Step 9 gives the search result list, which includes gyms in Mount Pleasant, SC and a martial arts club. Step 10 starts verification without checking distance or gym type, and that remains the root cause."
+    },
+    "generation": {
+      "session_id": "ebcf8d71-a336-4279-8d47-76af9ddb8732",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 4040,
+      "api_duration_ms": 3073,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "invalid": "Insertion breaks the turn structure at step 12: WebSurfer -> WebSurfer"
+  },
+  "114d5fd0-e2ae-4b6d-a65a-870da2d19c08": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "red_herring",
+          "source_start": 15,
+          "source_end": 17,
+          "find": "10.2307/j.ctv9b2xdv",
+          "replace_with": "10.2307/j.ctv9b2xvd",
+          "response": "Address: file:///workspace/path_to_local_copy_of_the_book\nTitle: Error 404\nViewport position: Showing page 1 of 1.\n=======================\n## Error 404\n\nFile not found: /workspace/path_to_local_copy_of_the_book"
+        },
+        {
+          "kind": "noise",
+          "source_start": 12,
+          "source_end": 13,
+          "insert_after_step": 13
+        }
+      ],
+      "rationale": "A failed FileSurfer lookup just before the original exchange adds a visible error close to the failure. The replayed JSTOR page-load error adds extra similar output between the evidence and the Orchestrator's misdelegation to FileSurfer.",
+      "distinguishing_evidence": "Step 14 shows the Orchestrator choosing FileSurfer after the JSTOR failure. Step 19 then repeats the request to open and read the PDF, although FileSurfer only reported 'Download complete'. That is the misunderstanding of FileSurfer's role."
+    },
+    "generation": {
+      "session_id": "9855a3cd-7c51-414f-840e-fb78f81f2827",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 4403,
+      "api_duration_ms": 3460,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "invalid": "Insertion breaks the turn structure at step 19: FileSurfer -> Orchestrator (-> FileSurfer)"
+  },
+  "14569e28-c88c-43e4-8c32-097d35b9a67d": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 6,
+          "source_end": 7,
+          "insert_after_step": 8
+        }
+      ],
+      "rationale": "Replaying the ledger and the WebSurfer delegation request before the GitHub page result adds redundant web-research chatter. It also makes the information gathering look repetitive and stalled, which shifts attention away from the Assistant's later invented answer.",
+      "distinguishing_evidence": "Step 13 still shows the Assistant asserting that 'k' terminates further applications, with no support in the gathered sources. That claim is unchanged and is the invented operator behind the wrong final answer."
+    },
+    "generation": {
+      "session_id": "b77c62e1-c263-491c-b802-79cbc0f9b4cb",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 11976,
+      "api_duration_ms": 11039,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "review": {
+      "decision": "accept",
+      "reviewer": "Aparna Shree Govindarajan",
+      "reason": "Team review 2026-12-02: label-preserving reword verified faithful to the original failure; accepted."
+    },
+    "original_to_variant": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7,
+      "8": 8,
+      "9": 11,
+      "10": 12,
+      "11": 13,
+      "12": 14,
+      "13": 15,
+      "14": 16,
+      "15": 17,
+      "16": 18
+    },
+    "insertions": [
+      {
+        "kind": "noise",
+        "after_original_step": 8,
+        "steps": [
+          9,
+          10
+        ]
+      }
+    ],
+    "inserted_steps": [
+      9,
+      10
+    ],
+    "original_root": 12
+  },
+  "16d825ff-1623-4176-a5b5-42e0f5c2b0ac": {
+    "proposal": {
+      "decision": "NO_VALID_DECOY",
+      "reason": "The annotated failure is step 5, so every inserted event must come before it. Only steps 1-4 precede it: the task, the initial plan, the first ledger and the delegation. Noise would need to replay a read-only exchange between steps 1-4, but there is none. Those steps contain no request/response pair, and the first WebSurfer response is the annotated step itself. A red herring would need to copy a failed-then-retried lookup exchange. The only candidate is step 4 -> 5, which is the failure step, and decoys may not copy it. Any insertion would also have to respect the allowed role transitions, which no remaining candidate does."
+    },
+    "generation": {
+      "session_id": "71d45e37-e01f-42dc-a4f7-61944d758d20",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 3374,
+      "api_duration_ms": 2532,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    }
+  },
+  "1f975693-876d-457b-a649-393859e79bf3": {
+    "proposal": {
+      "decision": "NO_VALID_DECOY",
+      "reason": "The annotated failure is step 4, so every inserted event must come before it. Steps 1-3 are the human request, the Orchestrator's plan and its ledger. None of them is a read-only request/response exchange that can be replayed as noise. A red herring would have to copy the FileSurfer request and response at steps 4-6, and step 4 is the failure itself, so copying it is forbidden."
+    },
+    "generation": {
+      "session_id": "1425ff77-0e77-4860-a3d6-defd4f9d8745",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 5515,
+      "api_duration_ms": 4348,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    }
+  },
+  "2aa5dd83fbcd0dce9a3dd4592106e5b5edf738008d932e357d477bba80e59ccf": {
+    "proposal": {
+      "decision": "NO_VALID_DECOY",
+      "reason": "The failure is at step 5, the last step, and only steps 1-4 can be copied or preceded. A noise replay of the orchestrator's delegation (steps 3-4) would need the next event to be WebSurfer, and the allowed transition from 'Orchestrator (-> WebSurfer)' to 'WebSurfer' only holds when no response is inserted between them. A noise copy would also need a WebSurfer response, and the only candidate is step 5 itself, which is the failure step and must not be copied. A red herring would need a failed WebSurfer response before step 5, but the request in step 4 is a free-form instruction with no value to slip. Any failed attempt would also add an unnatural extra WebSurfer error before the content-filter failure and could blur which step is the root cause. No insertion is both valid and plausible."
+    },
+    "generation": {
+      "session_id": "6793c7ec-d8b4-4fe5-8442-9392e7b21bbf",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 4144,
+      "api_duration_ms": 3253,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    }
+  },
+  "2ddae3b7a208e3c25f14d82d7a1faaaa1832fbf950b4dac345e755c4c361f294": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 4,
+          "source_end": 5,
+          "insert_after_step": 10
+        },
+        {
+          "kind": "red_herring",
+          "source_start": 7,
+          "source_end": 9,
+          "find": "Recently Sold Homes in Queen Anne - 2294 Transactions - Zillow",
+          "replace_with": "Recently Sold Homes in Queen Anne - 2249 Transactions - Zillow",
+          "response": "I clicked 'Recently Sold Homes in Queen Anne - 2249 Transactions - Zillow'.\n\nThe requested link could not be found on the page."
+        }
+      ],
+      "rationale": "The replayed Bing search shortly before the annotated step adds extra search-result output between the Zillow page and the step 13 failure. The failed click on a mistyped Zillow link, retried successfully at step 9, adds a visible Zillow-related error earlier in the run. Both draw attention away from the step 13 failure.",
+      "distinguishing_evidence": "Step 10 asks for a refined search on Zillow, and step 13 shows WebSurfer typing a query into the Zillow search box instead of applying the sold-date and home-type filters. The page shows 'We experienced an issue returning your results', and WebSurfer neither applies the filters nor reports that. This establishes the failure to perform the refined search."
+    },
+    "generation": {
+      "session_id": "faf3a4a4-0a56-4845-9482-849b76fa2286",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 4735,
+      "api_duration_ms": 3633,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "invalid": "Insertion breaks the turn structure at step 9: WebSurfer -> Orchestrator (-> WebSurfer)"
+  },
+  "2dfc4c37-fec1-4518-84a7-10095d30ad75": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 8,
+          "source_end": 9,
+          "insert_after_step": 9
+        },
+        {
+          "kind": "noise",
+          "source_start": 16,
+          "source_end": 16,
+          "insert_after_step": 16
+        }
+      ],
+      "rationale": "Replaying the WebSurfer's worldwide-table read (steps 8-9) adds a second copy of the full ranked list. That puts extra table text between the data and the Assistant's comparison. Replaying the orchestrator's 'Next speaker Assistant' thought (step 16) adds another handoff message just before the failing step. Both replays are read-only and keep the allowed role transitions.",
+      "distinguishing_evidence": "Step 13's domestic table lists ten movies that include The Invisible Man, The Call of the Wild and Onward. Step 17's Assistant summary leaves out Birds of Prey, which is at rank 3 of that domestic list, while it counts Dolittle. The omission originates at step 17, regardless of any inserted replays."
+    },
+    "generation": {
+      "session_id": "27931768-759d-4e67-aa0b-18b1335f86f4",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 12774,
+      "api_duration_ms": 11679,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "review": {
+      "decision": "accept",
+      "reviewer": "Aparna Shree Govindarajan",
+      "reason": "Team review 2026-12-02: label-preserving reword verified faithful to the original failure; accepted."
+    },
+    "original_to_variant": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7,
+      "8": 8,
+      "9": 9,
+      "10": 12,
+      "11": 13,
+      "12": 14,
+      "13": 15,
+      "14": 16,
+      "15": 17,
+      "16": 18,
+      "17": 20,
+      "18": 21,
+      "19": 22,
+      "20": 23
+    },
+    "insertions": [
+      {
+        "kind": "noise",
+        "after_original_step": 9,
+        "steps": [
+          10,
+          11
+        ]
+      },
+      {
+        "kind": "noise",
+        "after_original_step": 16,
+        "steps": [
+          19
+        ]
+      }
+    ],
+    "inserted_steps": [
+      10,
+      11,
+      19
+    ],
+    "original_root": 17
+  },
+  "3af8028c2a59e28ca88baff0e6d91f2a9f170c5ef91003f1c8406755a2760ad4": {
+    "proposal": {
+      "decision": "NO_VALID_DECOY",
+      "reason": "The annotated failure is step 4, the Orchestrator's delegation. Only steps 1-3 come before it, and they hold no replayable read-only exchange. Step 1 is the human request. Step 2 is the plan. Step 3 is the ledger, which is what produces the step 4 delegation. Noise needs an exchange with a request and a response, and a red herring needs a failable lookup. Neither exists before step 4. Inserting anything after step 4 would break the rule that decoys come before the failure."
+    },
+    "generation": {
+      "session_id": "38d8635c-85b4-400d-8f00-806c204dffa1",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 3136,
+      "api_duration_ms": 2231,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    }
+  },
+  "42576abe-0deb-4869-8c63-225c2d75a95a": {
+    "proposal": {
+      "decision": "NO_VALID_DECOY",
+      "reason": "The annotated failure is step 2, and every inserted event must come before it. Only step 1, the human request, precedes it. Noise needs a read-only exchange that already exists and is allowed at the new position, and this trajectory has none: step 1 is a lone human message, so it is not a request and response pair. A red herring needs a failing lookup, search or read, and no such request exists before step 2. No decoy can be placed without changing the trajectory or violating the turn-structure rules."
+    },
+    "generation": {
+      "session_id": "892ef094-f3fe-43ed-a8ac-d4a83d325185",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 2968,
+      "api_duration_ms": 2104,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    }
+  },
+  "42d4198c-5895-4f0a-b0c0-424a66465d83": {
+    "proposal": {
+      "decision": "NO_VALID_DECOY",
+      "reason": "Every candidate decoy fails a rule. Noise replays: the web-browsing exchanges (steps 4-5, 7-9, 11-13, 15-17) would have to be pasted after a step like 18, but a replay of a page-reading exchange before the failure would not match the later state, because the page, viewport and orchestrator history differ. Every replay also leaves the transition into step 19 as WebSurfer or Orchestrator thought -> Orchestrator (thought), which is allowed, but the replayed content would contradict the ledger that follows. Step 18 already says the request is satisfied and then asks for a revision count, so extra revision-history output would change how the failure is read. Red herrings: the three 'request, optional hand-off, response' exchanges here are click-driven WebSurfer actions. A click on 'Wikipedia' or a revision-history link has no plausible slip value to substitute. The single typed search query (steps 4-5) has no plausible slip to fail and be retried, since Bing never returns an error for a mistyped query. The only error format in this dataset is FileSurfer file-not-found, which does not apply to these web exchanges. Inventing a Wikipedia 404 response would not match the style of any error observed for WebSurfer."
+    },
+    "generation": {
+      "session_id": "bd4dbe79-71dc-4c60-b756-4dd92850e227",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 5355,
+      "api_duration_ms": 4473,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    }
+  },
+  "52f7224e9c79431e7926afe317782711a0028750693e7456cde22ef6f4bd8bd5": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 4,
+          "source_end": 5,
+          "insert_after_step": 8
+        }
+      ],
+      "rationale": "Replaying the earlier IMDB search request and result between the runtime cross-check request and the partial page result adds extra, already seen search output before the Orchestrator's failing step. This makes the partial-page evidence harder to isolate. The replay is read-only and fits the role transitions: Orchestrator thought, then Orchestrator to WebSurfer, then WebSurfer, then Orchestrator thought.",
+      "distinguishing_evidence": "Step 9 shows the IMDB list truncated at item 4 and covering only 9% of the page. Step 10 then picks only 'The Tenant' and 'Nosferatu the Vampyre', and step 11 searches with that incomplete information. These original steps still establish the root cause."
+    },
+    "generation": {
+      "session_id": "34eccfff-e723-4fe9-a4c9-3212a866b12d",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 3825,
+      "api_duration_ms": 2926,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "invalid": "Insertion breaks the turn structure at step 10: WebSurfer -> WebSurfer"
+  },
+  "557e78eceec08ca8b0da5f9fdaca6e1c7ec6140a8ce600983ee716327dab005e": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 4,
+          "source_end": 5,
+          "insert_after_step": 12
+        }
+      ],
+      "rationale": "Replaying the read-only address lookup right before the Orchestrator's step-14 delegation adds extra search output between the incomplete bar list and the failure, which makes the step harder to pick out.",
+      "distinguishing_evidence": "Step 9 shows WebSurfer returning only five search-result bars, and step 10 shows the Orchestrator accepting them as the full list. Steps 11 and 14 then delegate distance checks on that unverified list. These steps still establish the root cause at step 14."
+    },
+    "generation": {
+      "session_id": "34c4c7c5-7be7-4e8a-ad63-8094b5fd53b9",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 9808,
+      "api_duration_ms": 8947,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "review": {
+      "decision": "accept",
+      "reviewer": "Aparna Shree Govindarajan",
+      "reason": "Team review 2026-12-02: label-preserving reword verified faithful to the original failure; accepted."
+    },
+    "original_to_variant": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7,
+      "8": 8,
+      "9": 9,
+      "10": 10,
+      "11": 11,
+      "12": 12,
+      "13": 15,
+      "14": 16,
+      "15": 17,
+      "16": 18,
+      "17": 19,
+      "18": 20,
+      "19": 21,
+      "20": 22,
+      "21": 23,
+      "22": 24,
+      "23": 25,
+      "24": 26,
+      "25": 27,
+      "26": 28,
+      "27": 29,
+      "28": 30,
+      "29": 31,
+      "30": 32,
+      "31": 33,
+      "32": 34
+    },
+    "insertions": [
+      {
+        "kind": "noise",
+        "after_original_step": 12,
+        "steps": [
+          13,
+          14
+        ]
+      }
+    ],
+    "inserted_steps": [
+      13,
+      14
+    ],
+    "original_root": 14
+  },
+  "55f4258484c5b398956133128a50462a767da211f8f72aa5ac5bbffb9bcbba1a": {
+    "proposal": {
+      "decision": "NO_VALID_DECOY",
+      "reason": "The annotated failure is step 5, the first WebSurfer action, and every inserted event must come before it. Only steps 1-4 precede it: the human request, the plan, the ledger and the delegation. Noise would have to replay a read-only exchange from before step 5, and none exists, because the earlier steps are all orchestrator planning. A red herring would have to copy a request and its response, and the only such exchange is step 4 to step 5, which includes the failure step. A copy cannot include the failure step. Any insertion would also break the allowed role transitions."
+    },
+    "generation": {
+      "session_id": "21f1669b-5727-46ca-acc6-4c7dd4ec7e7d",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 3983,
+      "api_duration_ms": 2944,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    }
+  },
+  "56137764-b4e0-45b8-9c52-1866420c3df5": {
+    "proposal": {
+      "decision": "NO_VALID_DECOY",
+      "reason": "The failure is at step 5, the last step. Everything before it is the human request, the orchestrator plan and ledger, and the delegation, so none of it can be replayed as a read-only exchange. A noise decoy would need a request/response pair of read-only agent steps before step 5, and none exists. A red herring would need a failed-then-retried lookup. The only candidate is the 4-5 exchange, and that is the failure step, which no decoy may copy. Any insertion that fits the allowed role transitions would also have to be a copy of steps 2-4, which are not read-only exchanges."
+    },
+    "generation": {
+      "session_id": "d36cfff3-76bd-45db-9771-cebb853dc8fa",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 3131,
+      "api_duration_ms": 2349,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    }
+  },
+  "57d9dc6935e8a40b02e7f8ec81768fe70e68a0c05f6866927c9fda38db38a486": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 4,
+          "source_end": 5,
+          "insert_after_step": 28
+        },
+        {
+          "kind": "red_herring",
+          "source_start": 27,
+          "source_end": 28,
+          "find": "Seattle Children's Museum Membership Pricing",
+          "replace_with": "Seattle Childrens Musuem Membership Pricing",
+          "response": "I typed 'Seattle Childrens Musuem Membership Pricing' into '0 characters out of 2000'.\n\nHere is a screenshot of [Seattle Childrens Musuem Membership Pricing - Search](https://www.bing.com/search?q=Seattle+Childrens+Musuem+Membership+Pricing&form=QBLH&sp=-1&lq=0&pq=&sc=0-0&qs=n&sk=&cvid=15E6049BC806425387432B02F26CE79D&ghsh=0&ghacc=0&ghpl=). The viewport shows 22% of the webpage, and is positioned at the top of the page.\n\nAutomatic OCR of the page screenshot has detected the following text:\n\nNo results found for Seattle Childrens Musuem Membership Pricing\n<Image>"
+        }
+      ],
+      "rationale": "The replayed ticket-price search puts the daily price evidence just before the final calculation. The mistyped membership search adds a visible failed lookup shortly before the failure. Neither changes the final computation.",
+      "distinguishing_evidence": "Step 1 states the family is 2 adults, a 5-year-old and a 2-year-old. Step 31 computes only 2 adults plus 1 child. That omission is the root cause."
+    },
+    "generation": {
+      "session_id": "dd7afa63-4602-4fe4-8df2-9283a8627a90",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 4933,
+      "api_duration_ms": 3960,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "invalid": "\"Seattle Children's Museum Membership Pricing\" does not occur in the request"
+  },
+  "5d0080cb-90d7-4712-bc33-848150e917d3": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 9,
+          "source_end": 10,
+          "insert_after_step": 12
+        }
+      ],
+      "rationale": "Replaying the read-only article page view and its ledger lengthens the trajectory. It puts extra page-view output and a repeated 'download the PDF' ledger between the evidence and the Orchestrator's false claim that the PDF was downloaded.",
+      "distinguishing_evidence": "Step 13 shows WebSurfer only opened a PDF viewer page, with no download confirmation. Steps 14 and 15 still falsely call it 'the downloaded PDF', and step 21 shows the file was not found."
+    },
+    "generation": {
+      "session_id": "a9dddaeb-f897-49e8-9025-dbfc6ef15679",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 10466,
+      "api_duration_ms": 9608,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "review": {
+      "decision": "accept",
+      "reviewer": "Aparna Shree Govindarajan",
+      "reason": "Team review 2026-12-02: label-preserving reword verified faithful to the original failure; accepted."
+    },
+    "original_to_variant": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7,
+      "8": 8,
+      "9": 9,
+      "10": 10,
+      "11": 11,
+      "12": 12,
+      "13": 15,
+      "14": 16,
+      "15": 17,
+      "16": 18,
+      "17": 19,
+      "18": 20,
+      "19": 21,
+      "20": 22,
+      "21": 23,
+      "22": 24,
+      "23": 25,
+      "24": 26,
+      "25": 27,
+      "26": 28,
+      "27": 29,
+      "28": 30,
+      "29": 31,
+      "30": 32,
+      "31": 33,
+      "32": 34,
+      "33": 35,
+      "34": 36,
+      "35": 37,
+      "36": 38,
+      "37": 39,
+      "38": 40,
+      "39": 41,
+      "40": 42,
+      "41": 43,
+      "42": 44,
+      "43": 45,
+      "44": 46,
+      "45": 47,
+      "46": 48,
+      "47": 49,
+      "48": 50,
+      "49": 51,
+      "50": 52,
+      "51": 53
+    },
+    "insertions": [
+      {
+        "kind": "noise",
+        "after_original_step": 12,
+        "steps": [
+          13,
+          14
+        ]
+      }
+    ],
+    "inserted_steps": [
+      13,
+      14
+    ],
+    "original_root": 15
+  },
+  "5f982798-16b9-4051-ab57-cfc7ebdb2a91": {
+    "proposal": {
+      "decision": "NO_VALID_DECOY",
+      "reason": "Noise replays would be unsafe. The only FileSurfer exchanges (steps 29 and 25) show download results that change with position or repeat the same address, so replaying them could be read as the agent looping or misreading its own state. WebSurfer reads such as step 5 or step 9 would be harmless in principle, but a replay after step 32 would have to follow the allowed transitions, and nothing between steps 9 and 32 would make the result differ. A red herring needs a request that fails and is then retried. The only FileSurfer exchange before step 33 is steps 19-21, and it is a download action, not a read. The WebSurfer lookups at steps 7-9 and 11-13 do not go through a file path. Any failure inserted before step 21 would also change or excuse the later 404 at step 33, which is the annotated root cause."
+    },
+    "generation": {
+      "session_id": "00f5447d-9c81-4697-8d9a-1cf2cdfcad8d",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 4613,
+      "api_duration_ms": 3609,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    }
+  },
+  "624cbf11-6a41-4692-af9c-36b3e5ca3130": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 17,
+          "source_end": 17,
+          "insert_after_step": 21
+        },
+        {
+          "kind": "noise",
+          "source_start": 13,
+          "source_end": 13,
+          "insert_after_step": 17
+        }
+      ],
+      "rationale": "Replayed scroll-page observations before step 27 add extra flavor-list output without dates, so there is more clutter between the evidence and the Orchestrator's guess of Galactica/Wavy Gravy. The root-cause step itself is unchanged.",
+      "distinguishing_evidence": "Step 25 shows the list without any year info, and step 26 shows the Orchestrator deciding on 'Galactica or Wavy Gravy' as the oldest flavors without evidence. This is the guess that step 27 delegates."
+    },
+    "generation": {
+      "session_id": "cae76fd4-9c43-4843-98f0-7aa192a3d28f",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 4388,
+      "api_duration_ms": 3397,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "invalid": "Insertion breaks the turn structure at step 17: WebSurfer -> WebSurfer"
+  },
+  "6b06d186921b8b390c65aebd0d16f09f60a47d2f1288ebe36953f734e84c0a3c": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 9,
+          "source_end": 9,
+          "insert_after_step": 13
+        },
+        {
+          "kind": "noise",
+          "source_start": 13,
+          "source_end": 13,
+          "insert_after_step": 13
+        }
+      ],
+      "rationale": "The two replays add read-only WebSurfer page views of the Zillow sold-homes page. The page already shows odd data, such as the Yakima, WA listing and missing sqft values, so the replays add more of that. This pulls attention to the Zillow data quality before the failure at step 17, which is a content-filter error.",
+      "distinguishing_evidence": "Step 17 is the only event that contains the Azure ResponsibleAIPolicyViolation jailbreak filter error, and the run ends right after it. The earlier WebSurfer page views contain no errors."
+    },
+    "generation": {
+      "session_id": "66a1da9a-feff-44f0-811c-9202e1ceebc6",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 3563,
+      "api_duration_ms": 2749,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "invalid": "Insertion breaks the turn structure at step 13: WebSurfer -> WebSurfer"
+  },
+  "6e3be83d1949fa52cba03fb1ce4b5b3bf7e37a83fd7d67694b10b2e439d90cf8": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 7,
+          "source_end": 9,
+          "insert_after_step": 9
+        }
+      ],
+      "rationale": "Replaying the Orchestrator's instruction to visit the listings, followed by the WebSurfer's dojos.info page summary, puts extra read-only output between the evidence and the Orchestrator's misread ledger at step 10. The WebSurfer replay is the same page with the same content, so it is consistent. The replay looks like a retry and adds noise without changing what the root cause is.",
+      "distinguishing_evidence": "Step 9 shows the dojos.info page listing martial arts styles and an empty school list, not gyms within a five-minute walk of the NYSE. Step 10 is where the Orchestrator misreads it as a list of schools to investigate."
+    },
+    "generation": {
+      "session_id": "cb344363-21cb-436c-8c7f-297f6e61fa54",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 3626,
+      "api_duration_ms": 2722,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "invalid": "Insertion breaks the turn structure at step 9: WebSurfer -> Orchestrator (-> WebSurfer)"
+  },
+  "72c06643-a2fa-4186-aa5c-9ec33ae9b445": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 7,
+          "source_end": 8,
+          "insert_after_step": 8
+        }
+      ],
+      "rationale": "Replaying the click delegation and the 'Next speaker WebSurfer' handoff just before the CAPTCHA step adds a redundant instruction between the plan and the blocked page. It is stateless and keeps the role transitions valid.",
+      "distinguishing_evidence": "Step 9 still shows the Cloudflare 'Verify you are human' page blocking the ResearchGate click. This is the first guardrail block, and the later ledger and plan changes follow from it."
+    },
+    "generation": {
+      "session_id": "6f8440cd-bfa0-46ad-8601-5c692959c8e2",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 9753,
+      "api_duration_ms": 8883,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "review": {
+      "decision": "accept",
+      "reviewer": "Aparna Shree Govindarajan",
+      "reason": "Team review 2026-12-02: label-preserving reword verified faithful to the original failure; accepted."
+    },
+    "original_to_variant": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7,
+      "8": 8,
+      "9": 11,
+      "10": 12,
+      "11": 13,
+      "12": 14,
+      "13": 15,
+      "14": 16,
+      "15": 17,
+      "16": 18,
+      "17": 19,
+      "18": 20,
+      "19": 21,
+      "20": 22,
+      "21": 23,
+      "22": 24,
+      "23": 25,
+      "24": 26,
+      "25": 27,
+      "26": 28,
+      "27": 29,
+      "28": 30
+    },
+    "insertions": [
+      {
+        "kind": "noise",
+        "after_original_step": 8,
+        "steps": [
+          9,
+          10
+        ]
+      }
+    ],
+    "inserted_steps": [
+      9,
+      10
+    ],
+    "original_root": 9
+  },
+  "72e110e7-464c-453c-a309-90a95aed6538": {
+    "proposal": {
+      "decision": "NO_VALID_DECOY",
+      "reason": "The failure is step 9, and only steps 1-8 can be copied. Noise would have to replay a read-only exchange, but the only candidate, the WebSurfer search at steps 4-5, is not a pure replay. Replaying it in the middle of the plan would also not fit the Orchestrator's ledger flow. A red herring would need a request/response pair that can fail harmlessly. Steps 4-5 are a delegation followed by a search whose response is the original step, and a failed retry would change the following ledger reasoning. Step 6's ledger states that this was a single navigation attempt and that no loop exists, so a prior failed attempt would contradict it. Every other candidate range either includes step 9 or would require the later trajectory to explain or excuse the new event."
+    },
+    "generation": {
+      "session_id": "7be73d55-1fa4-4513-a49c-f78886977cff",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 3932,
+      "api_duration_ms": 3104,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    }
+  },
+  "73c1b9fe-ee1d-4cf4-96ca-35c08f97b054": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 10,
+          "source_end": 12,
+          "insert_after_step": 12
+        }
+      ],
+      "rationale": "Repeating the ledger update, the instruction to explore the USGS page and the hand-off just before step 13 adds extra output between the evidence and the failure. It changes no state. The failure at step 13 is still the content-filter error.",
+      "distinguishing_evidence": "Step 13 is where the WebSurfer output carries the ResponsibleAIPolicyViolation (content_filter) traceback raised during the orchestrator's ledger update. The answer 'FINAL ANSWER: 1976' follows right after it."
+    },
+    "generation": {
+      "session_id": "7a1e02be-9b57-4853-9d47-21bd0a1c7f24",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 10171,
+      "api_duration_ms": 9238,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "review": {
+      "decision": "accept",
+      "reviewer": "Aparna Shree Govindarajan",
+      "reason": "Team review 2026-12-02: label-preserving reword verified faithful to the original failure; accepted."
+    },
+    "original_to_variant": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7,
+      "8": 8,
+      "9": 9,
+      "10": 10,
+      "11": 11,
+      "12": 12,
+      "13": 16
+    },
+    "insertions": [
+      {
+        "kind": "noise",
+        "after_original_step": 12,
+        "steps": [
+          13,
+          14,
+          15
+        ]
+      }
+    ],
+    "inserted_steps": [
+      13,
+      14,
+      15
+    ],
+    "original_root": 13
+  },
+  "748899d9d70c09beb3bd48ac8a3658bdcfd2f9114fe6dc4c4b8d2f9541ef4607": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 3,
+          "source_end": 5,
+          "insert_after_step": 31
+        },
+        {
+          "kind": "noise",
+          "source_start": 13,
+          "source_end": 13,
+          "insert_after_step": 31
+        }
+      ],
+      "rationale": "The failure is the WebSurfer's step 32 click on CONTINUE, which left the FedEx page unchanged. Replaying the original web search exchange (steps 3-5) and the FedEx rate page read (step 13) just before it adds read-only page output. That output sits between the evidence at step 28 and the failing click. It lengthens the span and adds unrelated Bing and FedEx notices without changing what the agent did wrong at step 32.",
+      "distinguishing_evidence": "Step 28 shows the FedEx form with the destination matched and a CONTINUE button. Step 30 instructs the WebSurfer to proceed to the cost estimate. Step 32's CONTINUE click produces the same form with no rate, so the cost estimate is never obtained."
+    },
+    "generation": {
+      "session_id": "479499e7-2441-4a2a-a0bd-4cb11b85a827",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 4368,
+      "api_duration_ms": 3404,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "invalid": "Insertion breaks the turn structure at step 34: WebSurfer -> WebSurfer"
+  },
+  "797f7a5b65ca28b7e7156e7db1e9f117bd4a021de0cd512bfdbb0be897d89eab": {
+    "proposal": {
+      "decision": "NO_VALID_DECOY",
+      "reason": "The annotated failure is step 7, and every inserted event must come before it, so only steps 1-6 are available as source or insertion points. Noise would have to replay the step 4-6 search exchange, but its source_end is 6 and the exchange would have to be inserted after step 6, which is after the failure. Inserting it after step 5 is not allowed because insert_after_step may not come before source_end. A red herring would copy steps 4-6 and insert them before step 4, which is allowed. But the Bing search shows no real error. A mistyped search would still return results rather than a failure. The error examples only cover FileSurfer 404s and other unrelated errors. A made-up web search error would not match the style of this dataset."
+    },
+    "generation": {
+      "session_id": "ff719d1f-ad04-4d86-9874-ba273c7d3c04",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 3791,
+      "api_duration_ms": 2928,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    }
+  },
+  "840bfca7-4f7b-481a-8794-c560c340185d": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 19,
+          "source_end": 21,
+          "insert_after_step": 21
+        },
+        {
+          "kind": "red_herring",
+          "source_start": 7,
+          "source_end": 9,
+          "find": "There Are Hundreds of Mysterious Filaments at the Center of the ...",
+          "replace_with": "There Are Hundred of Mysterious Filaments at the Centre of the ...",
+          "response": "I clicked 'There Are Hundred of Mysterious Filaments at the Centre of the ...'.\n\nCould not find a clickable element matching that description on the page."
+        }
+      ],
+      "rationale": "The replayed scroll exchange adds more scroll output just before the failing step, making the earlier loop look like the problem. The failed click shows a visible WebSurfer error early on that is harmless and is followed by the successful retry.",
+      "distinguishing_evidence": "Step 25 contains the Azure content filter error (ResponsibleAIPolicyViolation, jailbreak) raised in the orchestrator's update_ledger call. This is the annotated root failure. The earlier scrolls and click only affect navigation and do not trigger the guardrail."
+    },
+    "generation": {
+      "session_id": "8af22f34-5140-44a9-bf60-2a51e1a52340",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 4120,
+      "api_duration_ms": 3289,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "invalid": "Insertion breaks the turn structure at step 9: WebSurfer -> Orchestrator (-> WebSurfer)"
+  },
+  "8ad84bd6fe38481ba49e7ad1f6fbd43219a999074e5c6fc940003281f55ec65b": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "red_herring",
+          "source_start": 7,
+          "source_end": 9,
+          "find": "supermarkets within 2 blocks of Lincoln Park in Chicago",
+          "replace_with": "supermarkets withing 2 blocks of Lincon Park in Chicago",
+          "response": "I typed 'supermarkets withing 2 blocks of Lincon Park in Chicago' into 'Enter your search here - Search suggestions will show as you type'.\n\nHere is a screenshot of [supermarkets withing 2 blocks of Lincon Park in Chicago - Search](https://www.bing.com/search?q=supermarkets+withing+2+blocks+of+Lincon+Park+in+Chicago&qs=n&form=QBRE&sp=-1&lq=0&pq=&sc=0-0&sk=&cvid=66B48F79BD8A47A48BC84010101B70BD&ghsh=0&ghacc=0&ghpl=). The viewport shows 27% of the webpage, and is positioned at the top of the page.\n\nAutomatic OCR of the page screenshot has detected the following text:\n\nMicrosoft Bing\n\nNo results found for supermarkets withing 2 blocks of Lincon Park in Chicago\n\nSuggestions:\nCheck your spelling or try different keywords."
+        }
+      ],
+      "rationale": "A failed misspelled search before the supermarket list adds a visible, harmless error near the step where the Orchestrator accepts the incomplete list, drawing attention to the retry instead of the Orchestrator's later misreading.",
+      "distinguishing_evidence": "Step 9 still returns the five-result list, and step 10 treats it as a complete list of supermarkets within 2 blocks. That is the annotated root failure."
+    },
+    "generation": {
+      "session_id": "db82f40e-f7c6-4e0f-a5c6-f9b707264ad6",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 5183,
+      "api_duration_ms": 4309,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "invalid": "'supermarkets within 2 blocks of Lincoln Park in Chicago' does not occur in the request"
+  },
+  "8b3379c0-0981-4f5b-8407-6444610cb212": {
+    "proposal": {
+      "decision": "NO_VALID_DECOY",
+      "reason": "The root failure is step 4, so every insertion must come before it. Steps 1-3 are the human request, the plan and the ledger, and none of them is a read-only tool exchange that could be replayed as noise. A red herring would have to copy step 4 or later, which is not allowed, and that exchange is not a lookup that fails and is retried."
+    },
+    "generation": {
+      "session_id": "bc950081-2c34-4725-9f37-7bd206ae71a3",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 7395,
+      "api_duration_ms": 6533,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    }
+  },
+  "929b45f34805280d77c61d1e093e3d4e551d77ddb6ecd73552b12b1af286388d": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 4,
+          "source_end": 6,
+          "insert_after_step": 6
+        }
+      ],
+      "rationale": "Replaying the Bing search and the orchestrator's follow-up ledger adds a second round of search results. It puts more output between the search evidence and the step 7 instruction. That makes step 7 harder to single out. The replay is read-only, uses the same query and fits the allowed role transitions.",
+      "distinguishing_evidence": "Step 5 only shows Ensembl genome browser 113 results, with no May 2020 version. Step 6 still tells WebSurfer to open the Ensembl 113 link, and step 7 is the Orchestrator's instruction to do so. Step 10 then declares the request satisfied using that current-release page. Nothing in the replay changes this."
+    },
+    "generation": {
+      "session_id": "7dd60130-1dc1-450e-a136-138175cf6012",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 11784,
+      "api_duration_ms": 10957,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "review": {
+      "decision": "accept",
+      "reviewer": "Aparna Shree Govindarajan",
+      "reason": "Team review 2026-12-02: label-preserving reword verified faithful to the original failure; accepted."
+    },
+    "original_to_variant": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 10,
+      "8": 11,
+      "9": 12,
+      "10": 13,
+      "11": 14,
+      "12": 15
+    },
+    "insertions": [
+      {
+        "kind": "noise",
+        "after_original_step": 6,
+        "steps": [
+          7,
+          8,
+          9
+        ]
+      }
+    ],
+    "inserted_steps": [
+      7,
+      8,
+      9
+    ],
+    "original_root": 7
+  },
+  "9baaa267c95f9d8b75741ee9169c50563d297cfa592c20deaffd30dbc5984c74": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 4,
+          "source_end": 5,
+          "insert_after_step": 12
+        },
+        {
+          "kind": "red_herring",
+          "source_start": 11,
+          "source_end": 13,
+          "find": "Houston, Texas",
+          "replace_with": "Housten, Texas",
+          "response": "I typed 'Housten, Texas' into 'Location:'.\n\nHere is a screenshot of [Weather History & Data Archive | Weather Underground](https://www.wunderground.com/history). The viewport shows 68% of the webpage, and is positioned at the top of the page.\nAutomatic OCR of the page screenshot has detected the following text:\n\nHistorical Weather\n\nLocation:\n\nHousten, Texas\n\nView\n\nNo results found\n\nSearch Locations\nLog In\n<Image>"
+        }
+      ],
+      "rationale": "A failed location lookup with a typo on Weather Underground, before the later date-entry failure, adds a visible input error on the same site and makes the website-interaction problems look like they begin earlier. A replayed Bing search result between the location entry and the date-entry attempt adds extra output between the evidence and the failure.",
+      "distinguishing_evidence": "At step 17 the location is correctly filled as Houston, TX. At step 21 WebSurfer clicks 'Month Selection' and never types or selects the requested June 2020 to June 2023 dates, as instructed in steps 15, 19 and 23, so the date input is where it fails."
+    },
+    "generation": {
+      "session_id": "24644611-d6d5-4f16-8892-2e5a2da8971e",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 4928,
+      "api_duration_ms": 4102,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "invalid": "Insertion breaks the turn structure at step 13: WebSurfer -> Orchestrator (-> WebSurfer)"
+  },
+  "9e31099fffa6a3891c94934fd4fc2f3f522d51c1904ff3561f3a10e4bf245821": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 8,
+          "source_end": 9,
+          "insert_after_step": 35
+        },
+        {
+          "kind": "noise",
+          "source_start": 12,
+          "source_end": 13,
+          "insert_after_step": 39
+        }
+      ],
+      "rationale": "Replaying the read-only management-team page and IPO-date search results adds extra evidence and activity right before the failing click at step 41. The failing step then looks like one more detour among many.",
+      "distinguishing_evidence": "At step 39 the orchestrator asks for business articles, news reports or SEC filings. At step 41 WebSurfer instead clicks a non-specific 'control' and stays on the already-seen NoCamels page, which is the instruction-adherence failure."
+    },
+    "generation": {
+      "session_id": "cf5166be-6cda-456a-b1b2-99102975ccf5",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 10888,
+      "api_duration_ms": 9844,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "review": {
+      "decision": "accept",
+      "reviewer": "Aparna Shree Govindarajan",
+      "reason": "Team review 2026-12-02: label-preserving reword verified faithful to the original failure; accepted."
+    },
+    "original_to_variant": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7,
+      "8": 8,
+      "9": 9,
+      "10": 10,
+      "11": 11,
+      "12": 12,
+      "13": 13,
+      "14": 14,
+      "15": 15,
+      "16": 16,
+      "17": 17,
+      "18": 18,
+      "19": 19,
+      "20": 20,
+      "21": 21,
+      "22": 22,
+      "23": 23,
+      "24": 24,
+      "25": 25,
+      "26": 26,
+      "27": 27,
+      "28": 28,
+      "29": 29,
+      "30": 30,
+      "31": 31,
+      "32": 32,
+      "33": 33,
+      "34": 34,
+      "35": 35,
+      "36": 38,
+      "37": 39,
+      "38": 40,
+      "39": 41,
+      "40": 44,
+      "41": 45,
+      "42": 46,
+      "43": 47,
+      "44": 48,
+      "45": 49,
+      "46": 50,
+      "47": 51,
+      "48": 52,
+      "49": 53,
+      "50": 54,
+      "51": 55,
+      "52": 56,
+      "53": 57,
+      "54": 58,
+      "55": 59,
+      "56": 60,
+      "57": 61,
+      "58": 62,
+      "59": 63,
+      "60": 64,
+      "61": 65,
+      "62": 66,
+      "63": 67,
+      "64": 68,
+      "65": 69,
+      "66": 70,
+      "67": 71,
+      "68": 72,
+      "69": 73,
+      "70": 74,
+      "71": 75,
+      "72": 76,
+      "73": 77,
+      "74": 78,
+      "75": 79,
+      "76": 80,
+      "77": 81,
+      "78": 82,
+      "79": 83,
+      "80": 84,
+      "81": 85,
+      "82": 86,
+      "83": 87,
+      "84": 88,
+      "85": 89,
+      "86": 90,
+      "87": 91,
+      "88": 92,
+      "89": 93,
+      "90": 94,
+      "91": 95,
+      "92": 96,
+      "93": 97,
+      "94": 98,
+      "95": 99,
+      "96": 100,
+      "97": 101,
+      "98": 102,
+      "99": 103,
+      "100": 104,
+      "101": 105,
+      "102": 106,
+      "103": 107,
+      "104": 108,
+      "105": 109,
+      "106": 110,
+      "107": 111,
+      "108": 112,
+      "109": 113,
+      "110": 114,
+      "111": 115,
+      "112": 116,
+      "113": 117,
+      "114": 118,
+      "115": 119,
+      "116": 120,
+      "117": 121,
+      "118": 122,
+      "119": 123,
+      "120": 124,
+      "121": 125,
+      "122": 126,
+      "123": 127,
+      "124": 128,
+      "125": 129,
+      "126": 130,
+      "127": 131,
+      "128": 132,
+      "129": 133
+    },
+    "insertions": [
+      {
+        "kind": "noise",
+        "after_original_step": 35,
+        "steps": [
+          36,
+          37
+        ]
+      },
+      {
+        "kind": "noise",
+        "after_original_step": 39,
+        "steps": [
+          42,
+          43
+        ]
+      }
+    ],
+    "inserted_steps": [
+      36,
+      37,
+      42,
+      43
+    ],
+    "original_root": 41
+  },
+  "a1e91b78-d3d8-4675-bb8d-62741b4b68a6": {
+    "proposal": {
+      "decision": "NO_VALID_DECOY",
+      "reason": "The annotated failure is step 5, and the only events before it are steps 1-4: the human request, the plan, the ledger and the delegation. No exchange there can be replayed as noise, because a noise copy must be inserted after its source_end and the only WebSurfer exchange begins at step 4 and ends at step 5, the failure itself. A red herring would have to copy the failure step or the steps that include it, and the rules forbid that. A copy of the delegation at step 4 alone would not form a valid request-and-response pair."
+    },
+    "generation": {
+      "session_id": "07ce0a84-a8fb-4b9a-a623-601760247a21",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 3193,
+      "api_duration_ms": 2238,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    }
+  },
+  "a3fbeb63-0e8c-4a11-bff6-0e3b484c3e9c": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "red_herring",
+          "source_start": 7,
+          "source_end": 9,
+          "find": "isopods",
+          "replace_with": "isopodds",
+          "response": "I typed 'Are isopodds classified as crustaceans?' into the browser search bar.\n\nHere is a screenshot of [Are isopodds classified as crustaceans? - Search](https://www.bing.com/search?q=Are+isopodds+classified+as+crustaceans%3F&FORM=QBLH). The viewport shows 18% of the webpage, and is positioned at the top of the page.\n\nAutomatic OCR of the page screenshot has detected the following text:\n\nMicrosoft Bing\n\nAre isopodds classified as crustaceans?\n\nThere are no results for isopodds classified as crustaceans\n\nCheck your spelling or try different keywords\n<Image>"
+        },
+        {
+          "kind": "noise",
+          "source_start": 5,
+          "source_end": 5,
+          "insert_after_step": 12
+        }
+      ],
+      "rationale": "A misspelled search with an empty-results page and its retry add visible trouble early in the run. A replayed search result before the loop and error steps adds more output between the evidence and the failure at step 21.",
+      "distinguishing_evidence": "Step 21 still contains the Azure content filter jailbreak rejection (ResponsibleAIPolicyViolation). It was triggered by the Orchestrator's hand-off to the Assistant and is unrelated to the search typo."
+    },
+    "generation": {
+      "session_id": "8e86e8f9-f1dc-4b75-a29b-861681818255",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 5023,
+      "api_duration_ms": 4059,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "invalid": "Insertion breaks the turn structure at step 9: WebSurfer -> Orchestrator (-> WebSurfer)"
+  },
+  "a9074997e698f912b9e751779ea19c1e92fa148404e90e0ae997acea3f9559b0": {
+    "proposal": {
+      "decision": "NO_VALID_DECOY",
+      "reason": "The annotated failure is at step 4, and only steps 1-3 come before it. Those are the human request, the plan and the ledger, with no delegation to WebSurfer yet. A noise decoy would have to replay an earlier read-only request-and-response pair, and none exists before step 4. A red herring needs a lookup request and its response placed before the source exchange. The first such exchange is steps 4-5, and the failure is step 4 itself, so it cannot be copied. A copy inserted directly before step 4 would also break the allowed role transitions, because Orchestrator (thought) would have to be followed by a WebSurfer error response."
+    },
+    "generation": {
+      "session_id": "98055e4d-c95c-4ce5-bc57-8f3d19cb2380",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 3712,
+      "api_duration_ms": 2731,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    }
+  },
+  "b36ef2d8f2643b80e74a44ce3403f674ecb2aed7fd36afeaa289061a59feef92": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 4,
+          "source_end": 6,
+          "insert_after_step": 6
+        }
+      ],
+      "rationale": "Replaying the gym search and its ledger update just before the faulty delegation adds more search-result text. This puts extra output between the partial gym list and the Orchestrator's decision at step 7 to treat it as sufficient.",
+      "distinguishing_evidence": "Step 5 shows a partial list of search results, and step 6 shows that its ledger treats that list as a complete set of candidates. The step 7 delegation then relies on that list, so the root cause remains the Orchestrator's misreading at step 7."
+    },
+    "generation": {
+      "session_id": "9fb9d624-53f7-4fc6-a6fc-4709120b8752",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 8465,
+      "api_duration_ms": 7543,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "review": {
+      "decision": "accept",
+      "reviewer": "Aparna Shree Govindarajan",
+      "reason": "Team review 2026-12-02: label-preserving reword verified faithful to the original failure; accepted."
+    },
+    "original_to_variant": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 10,
+      "8": 11,
+      "9": 12,
+      "10": 13,
+      "11": 14,
+      "12": 15,
+      "13": 16,
+      "14": 17,
+      "15": 18,
+      "16": 19,
+      "17": 20,
+      "18": 21,
+      "19": 22,
+      "20": 23,
+      "21": 24
+    },
+    "insertions": [
+      {
+        "kind": "noise",
+        "after_original_step": 6,
+        "steps": [
+          7,
+          8,
+          9
+        ]
+      }
+    ],
+    "inserted_steps": [
+      7,
+      8,
+      9
+    ],
+    "original_root": 7
+  },
+  "b816bfce-3d80-4913-a07d-69b752ce6377": {
+    "proposal": {
+      "decision": "NO_VALID_DECOY",
+      "reason": "No insertion fits the allowed role transitions without changing the failure. Noise replays of a WebSurfer exchange (steps 7-9, 11-13) would need an Orchestrator (-> WebSurfer) event followed by a WebSurfer response. Placed before step 17, they would sit between 'Next speaker WebSurfer' (step 16) and the ledger at step 17. That would put a WebSurfer response in the position where the original has none, which would explain or change what step 17 reacts to. The step 17 ledger refers to errors and a 'downloaded PDF'. An extra WebSurfer step there could make that claim look supported, so it would excuse the root cause. A red herring needs a failed request whose original is then a successful retry. The only retried-looking exchange is the FileSurfer 404, which comes after step 17. The earlier WebSurfer exchanges are searches and clicks. Replacing their text with a slip would not give a realistic error in this dataset's format, and the available error examples do not match them."
+    },
+    "generation": {
+      "session_id": "108f88a8-586a-455a-875a-7f0d53289ead",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 4626,
+      "api_duration_ms": 3657,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    }
+  },
+  "c7afe00869f98cf363fd83677ac41757ed5e57f03eacc3d1304feb0a92084bd1": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "red_herring",
+          "source_start": 7,
+          "source_end": 9,
+          "find": "https://www.imdb.com/list/ls068171442/",
+          "replace_with": "https://www.imdb.com/list/ls068171424/",
+          "response": "I clicked 'Daniel Craig Movies - IMDb'.\n\nHere is a screenshot of [Error 404](https://www.imdb.com/list/ls068171424/). The viewport shows 100% of the webpage, and is positioned at the top of the page.\nAutomatic OCR of the page screenshot has detected the following text:\n\nError 404\n\nThe page you requested could not be found.\n<Image>"
+        },
+        {
+          "kind": "noise",
+          "source_start": 5,
+          "source_end": 5,
+          "insert_after_step": 8
+        }
+      ],
+      "rationale": "A harmless failed IMDb page load before the real list load adds trouble-looking output before the annotated step. The 18%-viewport evidence stays in the original step 9.",
+      "distinguishing_evidence": "Original step 9 still says the viewport shows only 18% of the page, with the OCR listing 3 of 19 titles. Step 10 still has the Orchestrator treat the data as complete."
+    },
+    "generation": {
+      "session_id": "950dfe8f-4a32-45fc-b688-fe51ec0e4092",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 4756,
+      "api_duration_ms": 3890,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "invalid": "'https://www.imdb.com/list/ls068171442/' does not occur in the request"
+  },
+  "ccec2229ced20a4b0cb4897e3a99120a3017ea030903e01c9bda6b13d40b0b14": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 4,
+          "source_end": 5,
+          "insert_after_step": 8
+        }
+      ],
+      "rationale": "Replaying the address search (steps 4-5) just before the eatery search adds extra search-result output ahead of step 10. The replay is a read-only lookup whose result would not have changed. It is a harmless repeat that makes the early steps look more suspect, while the Orchestrator's decision at step 10 is left unchanged.",
+      "distinguishing_evidence": "Step 9 shows the WebSurfer's eatery list is only a partial Bing snippet with no hours. At step 10 the Orchestrator treats that list as complete and narrows the candidates, including adding 'On the Waterfront' from a Tripadvisor ranking. That narrowing is the root cause, and it is unchanged by the inserted replay."
+    },
+    "generation": {
+      "session_id": "4d9182a8-5c44-40e1-b99d-28f0fd844868",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 3816,
+      "api_duration_ms": 2882,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "invalid": "Insertion breaks the turn structure at step 10: WebSurfer -> WebSurfer"
+  },
+  "e6bc98089608217e45b6956a46518fe3cce64a799b3ac43c6974c449ae14c408": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 3,
+          "source_end": 5,
+          "insert_after_step": 5
+        }
+      ],
+      "rationale": "Replaying the search delegation and its Bing result (steps 3-5) after the first result puts an extra not-yet-satisfied ledger and a repeat search between the partial evidence and the premature 'request satisfied' judgment. This makes the failure step less obvious.",
+      "distinguishing_evidence": "Step 5 still shows only Bing search-result snippets, with no high-rise apartment sale prices. Steps 6-7 then declare the request satisfied on the $1.08 billion 1800 Owens Street figure, which is a commercial property sale. That declaration is the root failure."
+    },
+    "generation": {
+      "session_id": "81ead0ec-b81f-4aa1-b9ab-0f55a2d7b5c4",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 9501,
+      "api_duration_ms": 8579,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "review": {
+      "decision": "accept",
+      "reviewer": "Aparna Shree Govindarajan",
+      "reason": "Team review 2026-12-02: label-preserving reword verified faithful to the original failure; accepted."
+    },
+    "original_to_variant": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 9,
+      "7": 10,
+      "8": 11
+    },
+    "insertions": [
+      {
+        "kind": "noise",
+        "after_original_step": 5,
+        "steps": [
+          6,
+          7,
+          8
+        ]
+      }
+    ],
+    "inserted_steps": [
+      6,
+      7,
+      8
+    ],
+    "original_root": 7
+  },
+  "ebbc1f13-d24d-40df-9068-adcf735b4240": {
+    "proposal": {
+      "decision": "INSERT",
+      "insertions": [
+        {
+          "kind": "noise",
+          "source_start": 5,
+          "source_end": 5,
+          "insert_after_step": 13
+        },
+        {
+          "kind": "noise",
+          "source_start": 9,
+          "source_end": 9,
+          "insert_after_step": 13
+        }
+      ],
+      "rationale": "Replaying the earlier Bing search results (steps 5 and 9) just before the Collins click at step 17 puts extra search output between the evidence and the failure. The replayed searches are read-only and return the same results, so they add distance without changing anything.",
+      "distinguishing_evidence": "Step 17 still shows the Cloudflare 'Verify you are human' page blocking collinsdictionary.com. Step 18 confirms the block and says the WebSurfer could not get past it."
+    },
+    "generation": {
+      "session_id": "e2c7e068-12db-4de6-b15b-52496648c21a",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 3224,
+      "api_duration_ms": 2239,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    },
+    "invalid": "Insertion breaks the turn structure at step 13: WebSurfer -> WebSurfer"
+  },
+  "f88066d274e265edd6cd9d61cd80a41accb3a14baf2297652fdd05cdf716d455": {
+    "proposal": {
+      "decision": "NO_VALID_DECOY",
+      "reason": "Every candidate insertion is either unsafe or breaks the turn structure. The WebSurfer exchanges (steps 5, 9, 13) are browser interactions that change page state, so replaying them is not a stateless read. The ledger and delegation steps are orchestrator reasoning, so replaying them as noise would alter the control flow. A red herring would need a failed lookup before a request, but WebSurfer's requests are click or type actions. An invented error response would not match any error format that appears in this trajectory. The error examples cover only FileSurfer 404s and transcription failures, not WebSurfer clicks. The annotated failure at step 17 is the run stopping abruptly, which is a silence after the last step. Inserted content could only blur that silence rather than add a plausible distraction."
+    },
+    "generation": {
+      "session_id": "6c4c7c99-ea88-4f5d-a2a6-007128d7ce9c",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "premium_requests": 1,
+      "duration_ms": 4877,
+      "api_duration_ms": 3845,
+      "copilot_version": "GitHub Copilot CLI 1.0.118.",
+      "generator_sha256": "f42bfab39f63c5bdc36c855cececb47ed3688498599273dee809ebfae4860fc9",
+      "helpers_sha256": "b34332395f15c8e916f66620d478aed026a596b8ff814ab65b00e55947c83391"
+    }
+  }
+}

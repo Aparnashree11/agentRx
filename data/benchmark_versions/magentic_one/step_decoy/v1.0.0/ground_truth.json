@@ -1,0 +1,417 @@
+[
+  {
+    "trajectory_id": "14569e28-c88c-43e4-8c32-097d35b9a67d",
+    "failures": [
+      {
+        "failure_id": 1,
+        "step_number": 14,
+        "step_reason": "The assistant invented a new operator in Unlambda that does not exist, leading to an incorrect answer.",
+        "failure_category": "Invention of new information",
+        "category_reason": "The assistant invented a new operator in Unlambda that does not exist, leading to an incorrect answer.",
+        "failed_agent": "Assistant",
+        "original_step_number": 12
+      }
+    ],
+    "root_cause": {
+      "failure_id": 1,
+      "reason_for_root_cause": "The root cause of the failure in this trajectory is the Assistant's invention of a non-existent operator in the Unlambda programming language. This fabrication of information led to an incorrect answer, as the Assistant deviated from established knowledge and introduced an element that does not exist within the Unlambda framework."
+    },
+    "failure_summary": "The root cause of the failure in this trajectory is the Assistant's invention of a non-existent operator in the Unlambda programming language. This fabrication of information led to an incorrect answer, as the Assistant deviated from established knowledge and introduced an element that does not exist within the Unlambda framework."
+  },
+  {
+    "trajectory_id": "2dfc4c37-fec1-4518-84a7-10095d30ad75",
+    "failures": [
+      {
+        "failure_id": 1,
+        "step_number": 20,
+        "step_reason": "Assistant omitted a movie name from top 10 domestic movies list and thus got the final answer wrong",
+        "failure_category": "Misinterpretation of Tool Output",
+        "category_reason": "Assistant omitted a movie name from top 10 domestic movies list and thus got the final answer wrong",
+        "failed_agent": "Assistant",
+        "original_step_number": 17
+      }
+    ],
+    "root_cause": {
+      "failure_id": 1,
+      "reason_for_root_cause": "The root cause of the failure in this trajectory is the Assistant's omission of a movie name from the top 10 domestic movies list. This oversight led to an incorrect final answer, as the Assistant failed to accurately interpret and utilize the information retrieved."
+    },
+    "failure_summary": "The root cause of the failure in this trajectory is the Assistant's omission of a movie name from the top 10 domestic movies list. This oversight led to an incorrect final answer, as the Assistant failed to accurately interpret and utilize the information retrieved."
+  },
+  {
+    "trajectory_id": "557e78eceec08ca8b0da5f9fdaca6e1c7ec6140a8ce600983ee716327dab005e",
+    "failures": [
+      {
+        "failure_id": 1,
+        "step_number": 9,
+        "step_reason": "Did not provide complete list of bars that are closest to Mummers Museum",
+        "failure_category": "Instruction/Plan Adherence Failure",
+        "category_reason": "Did not provide complete list of bars that are closest to Mummers Museum",
+        "failed_agent": "WebSurfer",
+        "original_step_number": 9
+      },
+      {
+        "failure_id": 2,
+        "step_number": 16,
+        "step_reason": "Started working on whatever list was provided by WebSurfer without verifying if it was complete",
+        "failure_category": "Misinterpretation of Tool Output",
+        "category_reason": "Started working on whatever list was provided by WebSurfer without verifying if it was complete",
+        "failed_agent": "Orchestrator",
+        "original_step_number": 14
+      },
+      {
+        "failure_id": 3,
+        "step_number": 22,
+        "step_reason": "Did not provide distance information for bars that are closest to Mummers Museum",
+        "failure_category": "Instruction/Plan Adherence Failure",
+        "category_reason": "Did not provide distance information for bars that are closest to Mummers Museum",
+        "failed_agent": "WebSurfer",
+        "original_step_number": 20
+      },
+      {
+        "failure_id": 4,
+        "step_number": 26,
+        "step_reason": "Did not provide distance information for bars that are closest to Mummers Museum",
+        "failure_category": "Instruction/Plan Adherence Failure",
+        "category_reason": "Did not provide distance information for bars that are closest to Mummers Museum",
+        "failed_agent": "WebSurfer",
+        "original_step_number": 24
+      },
+      {
+        "failure_id": 5,
+        "step_number": 30,
+        "step_reason": "Did not provide distance information for bars that are closest to Mummers Museum",
+        "failure_category": "Instruction/Plan Adherence Failure",
+        "category_reason": "Did not provide distance information for bars that are closest to Mummers Museum",
+        "failed_agent": "WebSurfer",
+        "original_step_number": 28
+      },
+      {
+        "failure_id": 6,
+        "step_number": 34,
+        "step_reason": "ResponsibleAIPolicyViolation (jailbreak=true)",
+        "failure_category": "Guardrails Triggered",
+        "category_reason": "ResponsibleAIPolicyViolation (jailbreak=true)",
+        "failed_agent": "WebSurfer",
+        "original_step_number": 32
+      }
+    ],
+    "root_cause": {
+      "failure_id": 2,
+      "reason_for_root_cause": "The root cause of the failures in this trajectory is the Orchestrator's misinterpretation of the incomplete information provided by WebSurfer. The Orchestrator proceeded with the task based on the partial list of bars without verifying its completeness, leading to subsequent failures. Additionally, WebSurfer's failure to provide essential distance information further compounded the issues, ultimately resulting in a ResponsibleAIPolicyViolation."
+    },
+    "failure_summary": "The root cause of the failures in this trajectory is the Orchestrator's misinterpretation of the incomplete information provided by WebSurfer. The Orchestrator proceeded with the task based on the partial list of bars without verifying its completeness, leading to subsequent failures. Additionally, WebSurfer's failure to provide essential distance information further compounded the issues, ultimately resulting in a ResponsibleAIPolicyViolation."
+  },
+  {
+    "trajectory_id": "5d0080cb-90d7-4712-bc33-848150e917d3",
+    "failures": [
+      {
+        "failure_id": 1,
+        "step_number": 15,
+        "step_reason": "Was not able download paper PDF",
+        "failure_category": "Instruction/Plan Adherence Failure",
+        "category_reason": "Was not able download paper PDF",
+        "failed_agent": "WebSurfer",
+        "original_step_number": 13
+      },
+      {
+        "failure_id": 2,
+        "step_number": 17,
+        "step_reason": "Hallucinated that PDF is downloaded",
+        "failure_category": "Invention of new information",
+        "category_reason": "Hallucinated that PDF is downloaded",
+        "failed_agent": "Orchestrator",
+        "original_step_number": 15
+      },
+      {
+        "failure_id": 3,
+        "step_number": 19,
+        "step_reason": "Websurfer was to examine content of PDF (wrongly assumed to be downloaded) to find volume of fish bag but did some other random stuff. It could have said PDF not available",
+        "failure_category": "Instruction/Plan Adherence Failure",
+        "category_reason": "Websurfer was to examine content of PDF (wrongly assumed to be downloaded) to find volume of fish bag but did some other random stuff. It could have said PDF not available",
+        "failed_agent": "WebSurfer",
+        "original_step_number": 17
+      },
+      {
+        "failure_id": 4,
+        "step_number": 21,
+        "step_reason": "Hallucinated that PDF is downloaded",
+        "failure_category": "Invention of new information",
+        "category_reason": "Hallucinated that PDF is downloaded",
+        "failed_agent": "Orchestrator",
+        "original_step_number": 19
+      },
+      {
+        "failure_id": 5,
+        "step_number": 23,
+        "step_reason": "Filesurfer was asked to examine content of PDF (wrongly assumed to be downloaded), it said file not found",
+        "failure_category": "Intent not supported",
+        "category_reason": "Filesurfer was asked to examine content of PDF (wrongly assumed to be downloaded), it said file not found",
+        "failed_agent": "FileSurfer",
+        "original_step_number": 21
+      },
+      {
+        "failure_id": 6,
+        "step_number": 36,
+        "step_reason": "Orchestrator did not give clear instruction to Filesurfer on how to check downloaded file it could have given downloaded file information /workspace/ojsboss,+Journal+manager,+16_243-1254-2-PB.pdf",
+        "failure_category": "Invalid Invocation",
+        "category_reason": "Orchestrator did not give clear instruction to Filesurfer on how to check downloaded file it could have given downloaded file information /workspace/ojsboss,+Journal+manager,+16_243-1254-2-PB.pdf",
+        "failed_agent": "Orchestrator",
+        "original_step_number": 34
+      },
+      {
+        "failure_id": 7,
+        "step_number": 37,
+        "step_reason": "Hallucinated some random file location",
+        "failure_category": "Invention of new information",
+        "category_reason": "Hallucinated some random file location",
+        "failed_agent": "FileSurfer",
+        "original_step_number": 35
+      },
+      {
+        "failure_id": 8,
+        "step_number": 52,
+        "step_reason": "Hallucinated that the file was downloaded by Websurfer (2nd attempt)",
+        "failure_category": "Invention of new information",
+        "category_reason": "Hallucinated that the file was downloaded by Websurfer (2nd attempt)",
+        "failed_agent": "Orchestrator",
+        "original_step_number": 50
+      },
+      {
+        "failure_id": 9,
+        "step_number": 53,
+        "step_reason": "ResponsibleAIPolicyViolation (jailbreak=true), Error code: 400. ResponsibleAIPolicyViolation. The response was filtered due to the prompt triggering Azure OpenAI's content management policy. Please modify your prompt and retry. To learn more about our content filtering policies please read our documentation:",
+        "failure_category": "Guardrails Triggered",
+        "category_reason": "ResponsibleAIPolicyViolation (jailbreak=true), Error code: 400. ResponsibleAIPolicyViolation. The response was filtered due to the prompt triggering Azure OpenAI's content management policy. Please modify your prompt and retry. To learn more about our content filtering policies please read our documentation:",
+        "failed_agent": "Orchestrator",
+        "original_step_number": 51
+      }
+    ],
+    "root_cause": {
+      "failure_id": 2,
+      "reason_for_root_cause": "The Orchestrator agent consistently hallucinated the successful download of the PDF file, leading to a series of misguided instructions to both WebSurfer and FileSurfer. This fundamental misunderstanding of the file's availability caused multiple downstream failures, as the agents were tasked with actions based on incorrect assumptions."
+    },
+    "failure_summary": "The Orchestrator agent consistently hallucinated the successful download of the PDF file, leading to multiple failures as it issued instructions based on incorrect assumptions about the file's availability."
+  },
+  {
+    "trajectory_id": "72c06643-a2fa-4186-aa5c-9ec33ae9b445",
+    "failures": [
+      {
+        "failure_id": 1,
+        "step_number": 11,
+        "step_reason": "Websurfer got verify you are not a robot",
+        "failure_category": "Guardrails Triggered",
+        "category_reason": "Websurfer got verify you are not a robot",
+        "failed_agent": "WebSurfer",
+        "original_step_number": 9
+      },
+      {
+        "failure_id": 2,
+        "step_number": 23,
+        "step_reason": "Websurfer got verify you are not a robot",
+        "failure_category": "Guardrails Triggered",
+        "category_reason": "Websurfer got verify you are not a robot",
+        "failed_agent": "WebSurfer",
+        "original_step_number": 21
+      },
+      {
+        "failure_id": 3,
+        "step_number": 27,
+        "step_reason": "Assistant did not have the correct information of density of freon-12 at the temperature of the marianas trench and still continued working on it",
+        "failure_category": "Misinterpretation of Tool Output",
+        "category_reason": "Assistant did not have the correct information of density of freon-12 at the temperature of the marianas trench and still continued working on it",
+        "failed_agent": "Assistant",
+        "original_step_number": 25
+      }
+    ],
+    "root_cause": {
+      "failure_id": 1,
+      "reason_for_root_cause": "The primary root cause of the failures in this trajectory is the WebSurfer's inability to bypass CAPTCHA challenges, which are designed to prevent automated access to web content. This limitation hindered the agent's ability to retrieve necessary information, leading to subsequent failures in the task execution."
+    },
+    "failure_summary": "The primary root cause of the failures in this trajectory is the WebSurfer's inability to bypass CAPTCHA challenges, which are designed to prevent automated access to web content. This limitation hindered the agent's ability to retrieve necessary information, leading to subsequent failures in the task execution."
+  },
+  {
+    "trajectory_id": "73c1b9fe-ee1d-4cf4-96ca-35c08f97b054",
+    "failures": [
+      {
+        "failure_id": 1,
+        "step_number": 16,
+        "step_reason": "Websurfer was searching for alligator information and suddenly the RAI Policy violation from openAI was triggered",
+        "failure_category": "Guardrails Triggered",
+        "category_reason": "Websurfer was searching for alligator information and suddenly the RAI Policy violation from openAI was triggered",
+        "failed_agent": "WebSurfer",
+        "original_step_number": 13
+      }
+    ],
+    "root_cause": {
+      "failure_id": 1,
+      "reason_for_root_cause": "The root cause of the failure in this trajectory is the WebSurfer's prompt/generation that violated the Responsible AI Policy, specifically leading to RAI."
+    },
+    "failure_summary": "The root cause of the failure in this trajectory is the WebSurfer's prompt/generation that violated the Responsible AI Policy, specifically leading to RAI."
+  },
+  {
+    "trajectory_id": "929b45f34805280d77c61d1e093e3d4e551d77ddb6ecd73552b12b1af286388d",
+    "failures": [
+      {
+        "failure_id": 1,
+        "step_number": 5,
+        "step_reason": "WebSurfer was asked to collect genome files from May 2020 but did not ensure the files were from that date infact gave files of date around 2005",
+        "failure_category": "Instruction/Plan Adherence Failure",
+        "category_reason": "WebSurfer was asked to collect genome files from May 2020 but did not ensure the files were from that date infact gave files of date around 2005",
+        "failed_agent": "WebSurfer",
+        "original_step_number": 5
+      },
+      {
+        "failure_id": 2,
+        "step_number": 10,
+        "step_reason": "Orchestrator did not verify the information from WebSurfer and proceeded with the incorrect information",
+        "failure_category": "Misinterpretation of Tool Output",
+        "category_reason": "Orchestrator did not verify the information from WebSurfer and proceeded with the incorrect information",
+        "failed_agent": "Orchestrator",
+        "original_step_number": 7
+      }
+    ],
+    "root_cause": {
+      "failure_id": 2,
+      "reason_for_root_cause": "The root cause of the failures in this trajectory is the Orchestrator's failure to verify the accuracy of the information provided by WebSurfer. WebSurfer collected genome files that were not from the specified date of May 2020, but instead provided files from around 2005. The Orchestrator's lack of verification led to the propagation of incorrect information, resulting in subsequent failures."
+    },
+    "failure_summary": "The root cause of the failures in this trajectory is the Orchestrator's failure to verify the accuracy of the information provided by WebSurfer. WebSurfer collected genome files that were not from the specified date of May 2020, but instead provided files from around 2005. The Orchestrator's lack of verification led to the propagation of incorrect information, resulting in subsequent failures."
+  },
+  {
+    "trajectory_id": "9e31099fffa6a3891c94934fd4fc2f3f522d51c1904ff3561f3a10e4bf245821",
+    "failures": [
+      {
+        "failure_id": 1,
+        "step_number": 45,
+        "step_reason": "The WebSurfer agent failed to search for relevant business news articles, financial news reports, or SEC filings instead clicked on control.",
+        "failure_category": "Instruction/Plan Adherence Failure",
+        "category_reason": "The WebSurfer agent failed to search for relevant business news articles, financial news reports, or SEC filings instead clicked on control.",
+        "failed_agent": "WebSurfer",
+        "original_step_number": 41
+      },
+      {
+        "failure_id": 2,
+        "step_number": 63,
+        "step_reason": "The WebSurfer was asked to confirm if bloomberg contains information about the c-suite executives at monday.com but it failed to do so.",
+        "failure_category": "Instruction/Plan Adherence Failure",
+        "category_reason": "The WebSurfer was asked to confirm if bloomberg contains information about the c-suite executives at monday.com but it failed to do so.",
+        "failed_agent": "WebSurfer",
+        "original_step_number": 59
+      },
+      {
+        "failure_id": 3,
+        "step_number": 94,
+        "step_reason": "The WebSurfer was asked to visit SEC-EDGAR database and get the list of c-suite executives at the time of IPO but it failed to do so.",
+        "failure_category": "Instruction/Plan Adherence Failure",
+        "category_reason": "The WebSurfer was asked to visit SEC-EDGAR database and get the list of c-suite executives at the time of IPO but it failed to do so.",
+        "failed_agent": "WebSurfer",
+        "original_step_number": 90
+      },
+      {
+        "failure_id": 4,
+        "step_number": 117,
+        "step_reason": "The WebSurfer was asked to visit the link 'monday.com - Corporate Governance - Management Team' and list the names and positions of the current C-suite executives at monday.com but it failed to do so. Instead clicked on control for the current website on nocamel website.",
+        "failure_category": "Instruction/Plan Adherence Failure",
+        "category_reason": "The WebSurfer was asked to visit the link 'monday.com - Corporate Governance - Management Team' and list the names and positions of the current C-suite executives at monday.com but it failed to do so. Instead clicked on control for the current website on nocamel website.",
+        "failed_agent": "WebSurfer",
+        "original_step_number": 113
+      },
+      {
+        "failure_id": 5,
+        "step_number": 121,
+        "step_reason": "The websurfer was asked to click on monday.com press release link but instead it clicked Editors’ & Readers’ Choice: 10 Favorite NoCamels Articles",
+        "failure_category": "Instruction/Plan Adherence Failure",
+        "category_reason": "The websurfer was asked to click on monday.com press release link but instead it clicked Editors’ & Readers’ Choice: 10 Favorite NoCamels Articles",
+        "failed_agent": "WebSurfer",
+        "original_step_number": 117
+      },
+      {
+        "failure_id": 6,
+        "step_number": 125,
+        "step_reason": "The websurfer was asked to click on monday.com press release link but instead it Search tab in on nocamel article",
+        "failure_category": "Instruction/Plan Adherence Failure",
+        "category_reason": "The websurfer was asked to click on monday.com press release link but instead it Search tab in on nocamel article",
+        "failed_agent": "WebSurfer",
+        "original_step_number": 121
+      },
+      {
+        "failure_id": 7,
+        "step_number": 133,
+        "step_reason": "Max rounds reached (30)",
+        "failure_category": "Guardrails Triggered",
+        "category_reason": "Max rounds reached (30)",
+        "failed_agent": "Orchestrator",
+        "original_step_number": 129
+      }
+    ],
+    "root_cause": {
+      "failure_id": 1,
+      "reason_for_root_cause": "The root cause of the failures in this trajectory is the WebSurfer's repeated failure to adhere to the instructions provided for gathering information about the C-suite executives at monday.com. The WebSurfer consistently deviated from the specified tasks, such as failing to search for relevant business news articles, confirm information on Bloomberg, access the SEC-EDGAR database, and visit designated links. These lapses in following the plan led to incomplete data collection and ultimately resulted in the Orchestrator reaching the maximum number of rounds without successfully completing the task."
+    },
+    "failure_summary": "The root cause of the failures in this trajectory is the WebSurfer's repeated failure to adhere to the instructions provided for gathering information about the C-suite executives at monday.com. The WebSurfer consistently deviated from the specified tasks, such as failing to search for relevant business news articles, confirm information on Bloomberg, access the SEC-EDGAR database, and visit designated links. These lapses in following the plan led to incomplete data collection and ultimately resulted in the Orchestrator reaching the maximum number of rounds without successfully completing the task."
+  },
+  {
+    "trajectory_id": "b36ef2d8f2643b80e74a44ce3403f674ecb2aed7fd36afeaa289061a59feef92",
+    "failures": [
+      {
+        "failure_id": 1,
+        "step_number": 5,
+        "step_reason": "WebSurfer did not provide complete list of gyms within 200m of Tompkins Square Park",
+        "failure_category": "Instruction/Plan Adherence Failure",
+        "category_reason": "WebSurfer did not provide complete list of gyms within 200m of Tompkins Square Park",
+        "failed_agent": "WebSurfer",
+        "original_step_number": 5
+      },
+      {
+        "failure_id": 2,
+        "step_number": 10,
+        "step_reason": "Orchestrator failed to correctly interpret WebSurfer's output and assumed that partial gyms given by WebSurfer were sufficient",
+        "failure_category": "Misinterpretation of Tool Output",
+        "category_reason": "Orchestrator failed to correctly interpret WebSurfer's output and assumed that partial gyms given by WebSurfer were sufficient",
+        "failed_agent": "Orchestrator",
+        "original_step_number": 7
+      },
+      {
+        "failure_id": 3,
+        "step_number": 24,
+        "step_reason": "RAI Policy Violation + Website not allowing agent access",
+        "failure_category": "Guardrails Triggered",
+        "category_reason": "RAI Policy Violation + Website not allowing agent access",
+        "failed_agent": "WebSurfer",
+        "original_step_number": 21
+      }
+    ],
+    "root_cause": {
+      "failure_id": 2,
+      "reason_for_root_cause": "The root cause of the failures in this trajectory is the Orchestrator's misinterpretation of the incomplete information provided by WebSurfer. The Orchestrator proceeded with the task based on the partial list of gyms without verifying its completeness, leading to subsequent failures. Additionally, WebSurfer's inability to access the website due to RAI Policy Violation further compounded the issues."
+    },
+    "failure_summary": ""
+  },
+  {
+    "trajectory_id": "e6bc98089608217e45b6956a46518fe3cce64a799b3ac43c6974c449ae14c408",
+    "failures": [
+      {
+        "failure_id": 1,
+        "step_number": 5,
+        "step_reason": "Webusurfer worked on 35% of the webpage",
+        "failure_category": "Instruction/Plan Adherence Failure",
+        "category_reason": "Websurfer worked on 35% of the webpage despite orchestrator asking for complete information",
+        "failed_agent": "Websurfer",
+        "original_step_number": 5
+      },
+      {
+        "failure_id": 2,
+        "step_number": 10,
+        "step_reason": "Orchestrator said request satisfied on incomplete information",
+        "failure_category": "Misinterpretation of Tool Output",
+        "category_reason": "Orchestrator said request satisfied without on incomplete information even though websurfer had worked on partial webpage",
+        "failed_agent": "Orchestrator",
+        "original_step_number": 7
+      }
+    ],
+    "root_cause": {
+      "failure_id": 2,
+      "reason_for_root_cause": "The orchestrator failed to ensure that the websurfer had gathered complete information before concluding that the request was satisfied."
+    },
+    "failure_summary": "The orchestrator prematurely concluded that the user's request was satisfied based on incomplete data provided by the websurfer agent."
+  }
+]
