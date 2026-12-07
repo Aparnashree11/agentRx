@@ -46,7 +46,7 @@ The defaults in `.env.example` are the finalized framework settings. Change them
 | Variable | Default | Used by |
 |---|---|---|
 | `AGENT_VERIFY_ENDPOINT_TYPE` | `copilot` | AgentRx (`run.py`) |
-| `AGENT_VERIFY_COPILOT_MODEL` | `gpt-6.1-sol` | AgentRx judge and invariant stages |
+| `AGENT_VERIFY_COPILOT_MODEL` | `gpt-6.1-sol` (required; any other value or unset is refused, see MONITORING.md M1) | AgentRx judge and invariant stages |
 | `AGENT_VERIFY_COPILOT_REASONING_EFFORT` | `medium` | AgentRx |
 | `STEP_DECOMPOSITION_COPILOT_MODEL` / `…_REASONING_EFFORT` | `claude-haiku-5.5` / `medium` | step-decomposition generator |
 | `STEP_DECOY_COPILOT_MODEL` / `…_REASONING_EFFORT` | `claude-sonnet-5.5` / `medium` | step-decoy generator |

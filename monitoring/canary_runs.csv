@@ -1,8 +1,6 @@
-run_id,domain,judge,config,source,order,step_correct,category_correct,confidently_wrong,n
-sol_run1,tau_retail,gpt-6.1-sol,oneshot,recorded,1,12,10,20,29
-sol_run2,tau_retail,gpt-6.1-sol,oneshot,recorded,2,12,8,21,29
-sol_run3,tau_retail,gpt-6.1-sol,oneshot,recorded,3,12,9,19,29
-sol_reference,tau_retail,gpt-6.1-sol,oneshot,recorded,4,12,7,20,29
-luna_replay,tau_retail,gpt-6-luna,oneshot,replay_of_recorded_luna_run_as_injected_judge_swap,5,8,9,23,29
-mag_clean_sol,magentic_one,gpt-6.1-sol,oneshot,recorded_rerun_with_explicit_model,2,15,,,44
-mag_clean_agg,magentic_one,gpt-6-luna,oneshot,recorded_unintended_env_default_judge,1,9,,,44
+run_id,domain,judge,config,source,order,step_metric,step_correct,category_correct,confidently_wrong,n
+sol_run1,tau_retail,gpt-6.1-sol,oneshot,recorded (results/baseline/artifacts/tau_sol_r1.json),1,exact,12,10,20,29
+sol_run2,tau_retail,gpt-6.1-sol,oneshot,recorded (results/baseline/artifacts/tau_sol_r2.json),2,exact,12,8,21,29
+sol_run3,tau_retail,gpt-6.1-sol,oneshot,recorded (results/baseline/artifacts/tau_sol_r3.json),3,exact,12,9,19,29
+sol_reference,tau_retail,gpt-6.1-sol,oneshot,recorded (MODEL_CARD.md 4.7; judge output not committed),4,exact,9,7,,29
+mag_clean_sol,magentic_one,gpt-6.1-sol,oneshot,recorded,1,exact,15,,,44
