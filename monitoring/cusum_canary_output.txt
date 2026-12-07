@@ -1,0 +1,16 @@
+== tau_retail/step_correct  (ref 12.0, delta 1.0, lambda 2.0, n >= 29)
+  sol_run1        gpt-6.1-sol  observed   12  g_low  0.00  g_high  0.00
+  sol_run2        gpt-6.1-sol  observed   12  g_low  0.00  g_high  0.00
+  sol_run3        gpt-6.1-sol  observed   12  g_low  0.00  g_high  0.00
+  sol_reference   gpt-6.1-sol  observed   12  g_low  0.00  g_high  0.00
+  luna_replay     gpt-6-luna   observed    8  g_low  3.00  g_high  0.00  <-- ALARM (DROP)
+== tau_retail/category_correct  (ref 8.5, delta 1.3, lambda 3.0, n >= 29)
+  sol_run1        gpt-6.1-sol  observed   10  g_low  0.00  g_high  0.20
+  sol_run2        gpt-6.1-sol  observed    8  g_low  0.00  g_high  0.00
+  sol_run3        gpt-6.1-sol  observed    9  g_low  0.00  g_high  0.00
+  sol_reference   gpt-6.1-sol  observed    7  g_low  0.20  g_high  0.00
+  luna_replay     gpt-6-luna   observed    9  g_low  0.00  g_high  0.00
+== magentic_one/step_correct  (ref 15.0, delta 1.0, lambda 2.0, n >= 44)
+  mag_clean_agg   gpt-6-luna   observed    9  g_low  5.00  g_high  0.00  <-- ALARM (DROP)
+  mag_clean_sol   gpt-6.1-sol  observed   15  g_low  0.00  g_high  0.00
+RESULT: ALARM - pause reworded-release judging, see MONITORING.md section 4
