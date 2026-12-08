@@ -166,6 +166,7 @@ def _verify_cli():
     timeout and will surface real failures there.
     """
     global _CLI_VERIFIED, _COPILOT_BIN
+    judge_model()  # M1: a client is never created for an unpinned judge
     if _CLI_VERIFIED:
         return
     _COPILOT_BIN = _find_copilot_bin()
@@ -215,16 +216,50 @@ def _flatten_messages(messages: List[Dict[str, str]]) -> str:
 
 
 COPILOT_TIMEOUT = int(os.getenv("AGENT_VERIFY_COPILOT_TIMEOUT", "600"))
-# Model selection for Copilot CLI. Prefers AGENT_VERIFY_COPILOT_MODEL (standard naming),
-# falls back to COPILOT_MODEL for backward compat. The judge model is gpt-6.1-sol, the
-# model of the project baseline.
-COPILOT_MODEL = (
-    os.getenv("AGENT_VERIFY_COPILOT_MODEL")
-    or os.getenv("COPILOT_MODEL")
-    or "gpt-6.1-sol"
-)
+# Monitor M1 (MONITORING.md): the judge model is pinned. AGENT_VERIFY_COPILOT_MODEL must be
+# set to exactly this value, or the client refuses to start and every call is refused.
+# There is no default and no COPILOT_MODEL fallback: an unset or different value (for
+# example a stale .env) stops the run instead of silently judging with another model.
+# Changing the judge is a code change to this constant, reviewed like any other.
+PINNED_JUDGE_MODEL = "gpt-6.1-sol"
 # Reasoning effort passed as --reasoning-effort (empty string: the model's own default).
 COPILOT_REASONING_EFFORT = os.getenv("AGENT_VERIFY_COPILOT_REASONING_EFFORT", "medium").strip()
+# Where each call's record is appended as one JSON line (M1 log; read by M9). run.py
+# points it at runs/<run_name>/judge_calls.jsonl; unset, calls are not logged.
+CALL_LOG_ENV = "AGENT_VERIFY_JUDGE_CALL_LOG"
+
+
+class JudgeModelError(RuntimeError):
+    """AGENT_VERIFY_COPILOT_MODEL is unset or not the pinned judge model (monitor M1)."""
+
+
+def judge_model() -> str:
+    """The pinned judge model, read from the environment on every call. Raises
+    JudgeModelError when AGENT_VERIFY_COPILOT_MODEL is unset or differs from it."""
+    value = (os.getenv("AGENT_VERIFY_COPILOT_MODEL") or "").strip()
+    if not value:
+        raise JudgeModelError(
+            f"AGENT_VERIFY_COPILOT_MODEL is not set. Set it to the pinned judge model "
+            f"{PINNED_JUDGE_MODEL!r}; there is no default (monitor M1, MONITORING.md).")
+    if value != PINNED_JUDGE_MODEL:
+        raise JudgeModelError(
+            f"AGENT_VERIFY_COPILOT_MODEL={value!r}, but the judge is pinned to {PINNED_JUDGE_MODEL!r}. "
+            f"Refusing to run (monitor M1, MONITORING.md). Check .env and the shell environment.")
+    return value
+
+
+def _log_call(record: dict):
+    """Append one call record to $AGENT_VERIFY_JUDGE_CALL_LOG, if set. A logging
+    failure is reported but never fails the call."""
+    path = os.getenv(CALL_LOG_ENV)
+    if not path:
+        return
+    try:
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(record) + "\n")
+    except OSError as e:
+        print(f"[CopilotCLI] Warning: could not write call log {path}: {e}", file=sys.stderr)
 
 
 # Max characters safe for the -p flag on Windows (WinError 206 above this).
@@ -242,16 +277,22 @@ def _call_cli(prompt: str, timeout: int = None) -> str:
     faster and handles 200K+ chars with no issues (~18-20s constant).
     """
     timeout = timeout or COPILOT_TIMEOUT
+    model = judge_model()  # M1: refuse before anything is sent
     _verify_cli()  # ensures _COPILOT_BIN is set
     binary = _COPILOT_BIN or "copilot"
 
     cmd = [binary, "-s", "--no-ask-user", "--allow-all",
-           "--output-format", "text"]
-    if COPILOT_MODEL:
-        cmd.extend(["--model", COPILOT_MODEL])
+           "--output-format", "text", "--model", model]
     if COPILOT_REASONING_EFFORT:
         cmd.extend(["--reasoning-effort", COPILOT_REASONING_EFFORT])
 
+    # The record logs the --model this call actually passed to the CLI (M1) and the
+    # call's outcome and latency (M9).
+    record = {"time": datetime.now().isoformat(timespec="seconds"), "model": model,
+              "reasoning_effort": COPILOT_REASONING_EFFORT, "prompt_chars": len(prompt),
+              "ok": False, "returncode": None, "error": None}
+    start = time.perf_counter()
+    text = ""
     try:
         result = subprocess.run(
             cmd,
@@ -261,20 +302,27 @@ def _call_cli(prompt: str, timeout: int = None) -> str:
             errors="replace",
             timeout=timeout,
         )
+        record["returncode"] = result.returncode
 
         if result.returncode == 0 and result.stdout and result.stdout.strip():
-            return result.stdout.strip()
-
-        if result.returncode != 0:
+            text = result.stdout.strip()
+        elif result.returncode != 0:
             stderr = (result.stderr or "").strip()[:300]
+            record["error"] = f"exit {result.returncode}: {stderr}"
             print(f"[CopilotCLI] exit {result.returncode}: {stderr}", file=sys.stderr)
+        else:
+            record["error"] = "empty output"
 
     except subprocess.TimeoutExpired:
+        record["error"] = f"timeout after {timeout}s"
         print(f"[CopilotCLI] Timed out after {timeout}s", file=sys.stderr)
     except Exception as e:
+        record["error"] = f"{type(e).__name__}: {e}"
         print(f"[CopilotCLI] Error: {e}", file=sys.stderr)
 
-    return ""
+    record.update(ok=bool(text), output_chars=len(text), latency_s=round(time.perf_counter() - start, 3))
+    _log_call(record)
+    return text
 
 
 # ---------------------------------------------------------------------------

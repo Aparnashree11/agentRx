@@ -1,0 +1,113 @@
+{
+  "tau_retail/step_correct": {
+    "params": {
+      "ref": 11.25,
+      "delta": 1.0,
+      "lam": 2.0
+    },
+    "min_n": 29,
+    "trace": [
+      {
+        "run": "sol_run1",
+        "judge": "gpt-6.1-sol",
+        "source": "recorded (results/baseline/artifacts/tau_sol_r1.json)",
+        "observed": 12.0,
+        "g_low": 0.0,
+        "g_high": 0.0,
+        "alarm": null
+      },
+      {
+        "run": "sol_run2",
+        "judge": "gpt-6.1-sol",
+        "source": "recorded (results/baseline/artifacts/tau_sol_r2.json)",
+        "observed": 12.0,
+        "g_low": 0.0,
+        "g_high": 0.0,
+        "alarm": null
+      },
+      {
+        "run": "sol_run3",
+        "judge": "gpt-6.1-sol",
+        "source": "recorded (results/baseline/artifacts/tau_sol_r3.json)",
+        "observed": 12.0,
+        "g_low": 0.0,
+        "g_high": 0.0,
+        "alarm": null
+      },
+      {
+        "run": "sol_reference",
+        "judge": "gpt-6.1-sol",
+        "source": "recorded (MODEL_CARD.md 4.7; judge output not committed)",
+        "observed": 9.0,
+        "g_low": 1.25,
+        "g_high": 0.0,
+        "alarm": null
+      }
+    ]
+  },
+  "tau_retail/category_correct": {
+    "params": {
+      "ref": 8.5,
+      "delta": 1.3,
+      "lam": 3.0
+    },
+    "min_n": 29,
+    "trace": [
+      {
+        "run": "sol_run1",
+        "judge": "gpt-6.1-sol",
+        "source": "recorded (results/baseline/artifacts/tau_sol_r1.json)",
+        "observed": 10.0,
+        "g_low": 0.0,
+        "g_high": 0.2,
+        "alarm": null
+      },
+      {
+        "run": "sol_run2",
+        "judge": "gpt-6.1-sol",
+        "source": "recorded (results/baseline/artifacts/tau_sol_r2.json)",
+        "observed": 8.0,
+        "g_low": 0.0,
+        "g_high": 0.0,
+        "alarm": null
+      },
+      {
+        "run": "sol_run3",
+        "judge": "gpt-6.1-sol",
+        "source": "recorded (results/baseline/artifacts/tau_sol_r3.json)",
+        "observed": 9.0,
+        "g_low": 0.0,
+        "g_high": 0.0,
+        "alarm": null
+      },
+      {
+        "run": "sol_reference",
+        "judge": "gpt-6.1-sol",
+        "source": "recorded (MODEL_CARD.md 4.7; judge output not committed)",
+        "observed": 7.0,
+        "g_low": 0.2,
+        "g_high": 0.0,
+        "alarm": null
+      }
+    ]
+  },
+  "magentic_one/step_correct": {
+    "params": {
+      "ref": 15.0,
+      "delta": 1.0,
+      "lam": 2.0
+    },
+    "min_n": 44,
+    "trace": [
+      {
+        "run": "mag_clean_sol",
+        "judge": "gpt-6.1-sol",
+        "source": "recorded",
+        "observed": 15.0,
+        "g_low": 0.0,
+        "g_high": 0.0,
+        "alarm": null
+      }
+    ]
+  }
+}

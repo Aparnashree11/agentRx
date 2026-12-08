@@ -102,8 +102,14 @@ def validate_endpoint_config(endpoint: str):
     """Validate that required environment variables are set for the chosen endpoint."""
     missing = []
     if endpoint == "copilot":
-        # Copilot CLI needs no env vars — just the binary on PATH
-        pass
+        # Monitor M1 (MONITORING.md): refuse to start unless the judge model is the
+        # pinned one, set explicitly in AGENT_VERIFY_COPILOT_MODEL.
+        from agentrx.llm_clients.copilot_cli import JudgeModelError, judge_model
+        try:
+            print(f"Judge model: {judge_model()} (pinned)")
+        except JudgeModelError as e:
+            print(f"\nError: {e}")
+            sys.exit(1)
     elif endpoint == "trapi":
         if not g.TRAPI_INSTANCE:
             missing.append("AGENT_VERIFY_TRAPI_INSTANCE")
@@ -600,6 +606,15 @@ def run_pipeline(input_path: str, args):
     domain = args.domain or guess_domain(input_path)
     print(f"Domain: {domain}")
 
+    # Monitor M11 (MONITORING.md): never send a trace that still contains an email or
+    # phone-like string to the judge. tau-bench is exempt (simulated users).
+    from agentrx.pii_gate import PIIError, check_send
+    try:
+        check_send([input_path], domain)
+    except PIIError as e:
+        print(f"\nError: {e}")
+        sys.exit(1)
+
     # Validate endpoint config before doing any work
     validate_endpoint_config(args.endpoint)
 
@@ -611,6 +626,8 @@ def run_pipeline(input_path: str, args):
         run_name = args.run_name or f"{stem}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         run_dir = os.path.join(str(REPO_ROOT), "runs", run_name)
     ensure_dir(run_dir)
+    # M1/M9: every Copilot call of this run is logged here (model, outcome, latency).
+    os.environ["AGENT_VERIFY_JUDGE_CALL_LOG"] = os.path.join(run_dir, "judge_calls.jsonl")
 
     print(f"Run directory: {run_dir}")
 
