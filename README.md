@@ -202,6 +202,63 @@ No model is called: the Copilot CLI is replaced by a fake. The Magentic-One test
 
 ---
 
+## How to Run (by uploading your own trajectory)
+
+A local web UI (`ui/serve.py`) runs the full flow on a single uploaded trajectory in two phases: **(A)** generate the three rewordings and show them for review, then **(B)** run AgentRx (`gpt-6.1-sol`) against them and show **HELD** / **FOOLED** per rewording. It is **live** — a full run costs ≈ 15 Copilot premium requests (~$0.60–$0.80).
+
+**Terminal (start the app)** — from the repository root:
+
+```bash
+.venv/bin/python ui/serve.py
+```
+
+Wait until it prints:
+
+```
+AgentRx UI running ->  http://127.0.0.1:8750
+```
+
+Leave this terminal running.
+
+**Browser**
+
+1. Open http://127.0.0.1:8750
+2. Click **Analyze** in the left sidebar.
+
+**Step 1 — Upload**
+
+Click the upload area (or drag the file in) and choose a trajectory file, for example:
+
+```
+data/benchmark_versions/magentic_one/baseline/v1.0.1/trajectories/b816bfce-3d80-4913-a07d-69b752ce6377.json
+```
+
+Confirm it shows **"labeled — full flow."** (Any `.json` trajectory works — a JSON list of events, or `{"events":[…]}`. Unlabeled uploads run baseline localization only.)
+
+**Step 2 — Phase A (rewordings + review)**
+
+Click **▶ Generate rewordings** → wait ~1–2 min. You'll see three review cards: **step-decomposition** and **presentation-change** rewritten; **step-decoy** → "no valid reword" (expected for this trajectory). Each valid card has a **"View reworded JSON ↗"** link (opens the reworded trajectory) and an **Accept** checkbox — review the JSON, then tick the ones to accept. *(Storyboard A)*
+
+**Step 3 — Phase B (run AgentRx)**
+
+Click **▶ Run AgentRx on N accepted rewordings** (the button enables once at least one is accepted) → wait a few minutes. You'll see the **baseline (clean trajectory)** verdict, then per rewording: baseline **step 17** (correct) · **step-decomposition → FOOLED** (step 18) · **presentation → HELD**. *(Storyboard B. The judge is stochastic, so the decomposition "FOOLED" is likely but not guaranteed on a single run.)*
+
+**Step 4 — (optional) Export**
+
+Click **Export JSON** to save the report (also kept under the **Runs** tab).
+
+**Runs tab**
+
+Every run is saved under the **Runs** tab with its original trajectory and the generated rewordings. Open a run to **View original ↗**, **View reworded JSON ↗** per rewording, and the verdicts. A run that was only generated (not yet judged) has a **▶ Run AgentRx on these rewordings** button there, so you can fire AgentRx against stored rewordings later.
+
+**Stop**
+
+In the terminal, press **Ctrl-C**.
+
+> Requires Copilot credits. If the log shows `exceeded your monthly quota`, top up / raise the spending limit in GitHub Copilot billing. The judge is pinned to `gpt-6.1-sol`.
+
+---
+
 ## Where things are
 
 ```
