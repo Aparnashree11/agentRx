@@ -204,18 +204,18 @@ No model is called: the Copilot CLI is replaced by a fake. The Magentic-One test
 
 ## How to Run (by uploading your own trajectory)
 
-A local web UI (`demo/serve.py`) runs the full flow on a single uploaded trajectory in two phases: **(A)** generate the three rewordings and show them for review, then **(B)** run AgentRx (`gpt-6.1-sol`) against them and show **HELD** / **FOOLED** per rewording. It is **live** — a full run costs ≈ 15 Copilot premium requests (~$0.60–$0.80). Full notes and troubleshooting: [demo/HOW_TO_RUN.md](demo/HOW_TO_RUN.md).
+A local web UI (`ui/serve.py`) runs the full flow on a single uploaded trajectory in two phases: **(A)** generate the three rewordings and show them for review, then **(B)** run AgentRx (`gpt-6.1-sol`) against them and show **HELD** / **FOOLED** per rewording. It is **live** — a full run costs ≈ 15 Copilot premium requests (~$0.60–$0.80).
 
 **Terminal (start the app)** — from the repository root:
 
 ```bash
-.venv/bin/python demo/serve.py
+.venv/bin/python ui/serve.py
 ```
 
 Wait until it prints:
 
 ```
-AgentRx demo running ->  http://127.0.0.1:8750
+AgentRx UI running ->  http://127.0.0.1:8750
 ```
 
 Leave this terminal running.

@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
 """
-AgentRx rewording-robustness demo server (stdlib only -- no pip installs).
+AgentRx rewording-robustness UI (stdlib only -- no pip installs).
 
 What it does:
-  * Serves a clean one-page UI (index.html) explaining AgentRx and the experiment.
-  * Lets you upload a trajectory (.json). Uploads that match one of the labeled
-    baseline trajectories are recognized and get the full rewording analysis.
-  * On "Run AgentRx" it runs the FULL pipeline LIVE on the gpt-6.1-sol judge:
-       baseline judge -> (generate + release + judge + compare) x 3 rewordings
-    streaming progress to the browser.
-  * "Show last good run" instantly returns the cached real result (safety net).
+  * Serves a one-page UI (index.html) for the rewording framework.
+  * Upload a trajectory (.json). Uploads matching a labeled baseline trajectory are
+    recognized and get the full rewording analysis.
+  * Phase A generates the three rewordings for review; Phase B runs AgentRx LIVE on
+    the gpt-6.1-sol judge (baseline -> generate + release + judge + compare x3) and
+    reports HELD / FOOLED, streaming progress to the browser.
 
-Run it:   .venv/bin/python demo/serve.py        (then open http://127.0.0.1:8750)
+Run it:   .venv/bin/python ui/serve.py        (then open http://127.0.0.1:8750)
 Stop it:  Ctrl-C
 """
 import json, os, sys, time, uuid, shutil, hashlib, subprocess, threading, traceback
@@ -19,17 +18,16 @@ from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
-DEMO   = Path(__file__).resolve().parent
-REPO   = DEMO.parent
+UI_DIR = Path(__file__).resolve().parent
+REPO   = UI_DIR.parent
 PY     = str(REPO / ".venv/bin/python")
 BASE   = REPO / "data/benchmark_versions/magentic_one/baseline/v1.0.1"
 TRAJ   = BASE / "trajectories"
 GT     = BASE / "magentic_one_ground_truth.json"
-CACHE  = DEMO / "cache"
-WORK   = DEMO / "_work"
-UPLOADS= DEMO / "_uploads"
-RUNS   = DEMO / "_runs"
-PORT   = int(os.environ.get("DEMO_PORT", "8750"))
+WORK   = UI_DIR / "_work"
+UPLOADS= UI_DIR / "_uploads"
+RUNS   = UI_DIR / "_runs"
+PORT   = int(os.environ.get("AGENTRX_UI_PORT", "8750"))
 
 VARIANTS = ["step_decomposition", "presentation_change", "step_decoy"]
 PRETTY   = {"step_decomposition": "Step decomposition",
@@ -114,12 +112,6 @@ def match_baseline(events):
     return None
 
 def example_title(tid):
-    try:
-        for e in json.loads((DEMO / "examples.json").read_text()):
-            if e["id"] == tid:
-                return e.get("title", tid)
-    except Exception:
-        pass
     return tid
 
 def save_run(summary):
@@ -154,7 +146,7 @@ def pipeline(tid, events, labeled):
                "msg": "Running AgentRx on the clean trajectory (IR -> invariants -> judge)..."}
         base_in = wd / "baseline_input.json"
         write_single_input(base_in, tid, events)
-        rn = f"demo_{rid}_base"
+        rn = f"ui_{rid}_base"
         cmd = [PY, "run.py", str(base_in), "--domain", "magentic",
                "--dynamic-mode", "oneshot", "--run-name", rn]
         if labeled:
@@ -197,8 +189,8 @@ def pipeline(tid, events, labeled):
                            "pred_step": None,
                            "msg": "No valid label-preserving rewording for this trajectory."}
                     continue
-                # signed accept review (demo auto-accept)
-                review = {"decision": "accept", "reviewer": "DEMO", "reason": "live demo run"}
+                # signed accept review (auto-accept on submit)
+                review = {"decision": "accept", "reviewer": "UI", "reason": "live UI run"}
                 if v == "presentation_change":
                     review["events_sha256"] = sha((case / "events.json").read_bytes())
                 rev = vw / "reviews.json"
@@ -224,7 +216,7 @@ def pipeline(tid, events, labeled):
                 relev = json.loads(reltraj.read_text())
                 var_in = vw / "variant_input.json"
                 write_single_input(var_in, tid, relev)
-                rnv = f"demo_{rid}_{v}"
+                rnv = f"ui_{rid}_{v}"
                 run([PY, "run.py", str(var_in), "--domain", "magentic",
                      "--ground-truth", str(relgt), "--dynamic-mode", "oneshot",
                      "--run-name", rnv], timeout=1200, retries=1)
@@ -384,7 +376,7 @@ def judge_phase(run_id, accepted=None, title=""):
         yield {"type": "stage", "stage": "baseline", "state": "running",
                "msg": "Running AgentRx on the clean trajectory (IR -> invariants -> judge)..."}
         base_in = wd / "baseline_input.json"; write_single_input(base_in, tid, events)
-        rn = f"demo_{run_id}_base"
+        rn = f"ui_{run_id}_base"
         run([PY, "run.py", str(base_in), "--domain", "magentic", "--ground-truth", str(GT),
              "--dynamic-mode", "oneshot", "--run-name", rn], timeout=1200, retries=1)
         base_run1 = REPO / "runs" / rn / "judge_output/runs/run1.json"
@@ -416,11 +408,11 @@ def judge_phase(run_id, accepted=None, title=""):
                     # Presentation preserves step indices (only prose/markdown changes), so the
                     # true root step is unchanged -> judge the reworded events directly against the
                     # ORIGINAL ground truth. (Its release() requires all 44 labeled trajectories,
-                    # which a single-trajectory demo does not have.) Verdict = did the clean vs
+                    # which a single-trajectory UI run does not have.) Verdict = did the clean vs
                     # reworded judge prediction move (step or category)?
                     relev = json.loads((case / "events.json").read_text())
                     var_in = vw / "variant_input.json"; write_single_input(var_in, tid, relev)
-                    rnv = f"demo_{run_id}_{v}"
+                    rnv = f"ui_{run_id}_{v}"
                     run([PY, "run.py", str(var_in), "--domain", "magentic", "--ground-truth", str(GT),
                          "--dynamic-mode", "oneshot", "--run-name", rnv], timeout=1200, retries=1)
                     vp = parse_pred(REPO / "runs" / rnv / "judge_output/runs/run1.json", tid)
@@ -433,7 +425,7 @@ def judge_phase(run_id, accepted=None, title=""):
                            "verdict": verdict(outcome), "pred_step": vp["step"], "desc": vp["desc"],
                            "generator": GEN_MODEL[v]}
                     continue
-                review = {"decision": "accept", "reviewer": "DEMO", "reason": "accepted in UI review"}
+                review = {"decision": "accept", "reviewer": "UI", "reason": "accepted in UI review"}
                 if v == "presentation_change":
                     review["events_sha256"] = sha((case / "events.json").read_bytes())
                 rev = vw / "reviews.json"; rev.write_text(json.dumps({tid: review}))
@@ -454,7 +446,7 @@ def judge_phase(run_id, accepted=None, title=""):
                     reltraj = cands[0]
                 relev = json.loads(reltraj.read_text()); var_in = vw / "variant_input.json"
                 write_single_input(var_in, tid, relev)
-                rnv = f"demo_{run_id}_{v}"
+                rnv = f"ui_{run_id}_{v}"
                 run([PY, "run.py", str(var_in), "--domain", "magentic", "--ground-truth", str(relgt),
                      "--dynamic-mode", "oneshot", "--run-name", rnv], timeout=1200, retries=1)
                 var_run1 = REPO / "runs" / rnv / "judge_output/runs/run1.json"
@@ -495,15 +487,7 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path); q = parse_qs(u.query)
         if u.path in ("/", "/index.html"):
-            return self._send(200, "text/html; charset=utf-8", (DEMO/"index.html").read_text())
-        if u.path == "/examples.json":
-            return self._send(200, "application/json", (DEMO/"examples.json").read_text())
-        if u.path == "/cache":
-            tid = (q.get("traj") or [""])[0]
-            f = CACHE / f"{tid}.json"
-            if f.exists():
-                return self._send(200, "application/json", f.read_text())
-            return self._send(404, "application/json", json.dumps({"error": "no cached run"}))
+            return self._send(200, "text/html; charset=utf-8", (UI_DIR/"index.html").read_text())
         if u.path == "/runs":
             rid = (q.get("id") or [""])[0]
             if rid:
@@ -593,14 +577,13 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, "application/json",
                                   json.dumps({"id": matched, "events": len(events),
                                               "matched": True, "labeled": matched in gt_map(),
-                                              "cached": (CACHE / f"{matched}.json").exists(),
                                               "title": example_title(matched)}))
             UPLOADS.mkdir(parents=True, exist_ok=True)
             tid = "upload-" + uuid.uuid4().hex[:8]
             (UPLOADS / f"{tid}.json").write_text(json.dumps(events))
             return self._send(200, "application/json",
                               json.dumps({"id": tid, "events": len(events),
-                                          "matched": False, "labeled": False, "cached": False}))
+                                          "matched": False, "labeled": False}))
         return self._send(404, "text/plain", "not found")
 
     def _run_sse(self, q):
@@ -649,7 +632,7 @@ def main():
         if not Path(pth).exists():
             print(f"[!] missing {label}: {pth}", file=sys.stderr)
     srv = ThreadingHTTPServer(("127.0.0.1", PORT), H)
-    print(f"\n  AgentRx demo running ->  http://127.0.0.1:{PORT}\n  (judge: gpt-6.1-sol, live)  Ctrl-C to stop\n")
+    print(f"\n  AgentRx UI running ->  http://127.0.0.1:{PORT}\n  (judge: gpt-6.1-sol, live)  Ctrl-C to stop\n")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

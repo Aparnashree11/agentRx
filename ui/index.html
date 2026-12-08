@@ -205,7 +205,7 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const C=$("#content");
 const PRETTY={step_decomposition:"Step decomposition",presentation_change:"Presentation change",step_decoy:"Step decoy"};
-let EXAMPLES=[], cur=null, es=null;
+let cur=null, es=null;
 
 /* ---------- theme ---------- */
 (function(){ try{const t=localStorage.getItem("rx-theme"); if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){} })();
@@ -340,7 +340,7 @@ function handleFile(f){
     if(!Array.isArray(events)){$("#upMsg").textContent="Expected a JSON list of events.";return;}
     fetch("/upload",{method:"POST",body:JSON.stringify({events})}).then(r=>r.json()).then(j=>{
       if(j.error){$("#upMsg").textContent=j.error;return;}
-      cur={id:j.id,title:f.name,labeled:!!j.labeled,cacheable:false};
+      cur={id:j.id,title:f.name,labeled:!!j.labeled};
       const tag=j.labeled
         ? '<span class="badge b-ok">labeled</span> recognized — full rewording analysis'
         : '<span class="badge b-neutral">unlabeled</span> baseline localization only';
@@ -565,7 +565,7 @@ function renderAbout(){
 }
 
 /* ---------- boot ---------- */
-fetch("/examples.json").then(r=>r.json()).then(list=>{EXAMPLES=list;go();}).catch(()=>{EXAMPLES=[];go();});
+go();
 </script>
 </body>
 </html>
