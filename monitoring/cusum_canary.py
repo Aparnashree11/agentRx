@@ -14,8 +14,10 @@ from pathlib import Path
 
 DETECTORS = {
     "tau_retail": {   # n = 29; step = within +/-2 of the label
-        # M4: 12/29 in all 4 sol runs, sd 0, so a 2-trajectory move is signal.
-        "step_correct":     {"ref": 12.0, "delta": 1.0, "lam": 2.0},
+        # M4: exact step in the 4 sol runs is 12, 12, 12, 9 -> ref = their mean, 11.25.
+        # delta 1, lambda 2: the worst sol run gives g = 1.25 (no alarm); one run at
+        # 8 or below (a drop of 4 from the stable runs) alarms on that run.
+        "step_correct":     {"ref": 11.25, "delta": 1.0, "lam": 2.0},
         # M5: 10, 8, 9, 7 of 29 -> mean 8.5, sd ~1.3. delta = 1 sd.
         "category_correct": {"ref": 8.5,  "delta": 1.3, "lam": 3.0},
     },

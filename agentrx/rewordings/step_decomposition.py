@@ -26,6 +26,7 @@ from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 
+from agentrx.pii_gate import check_send
 from agentrx.invariants.domain_registry import get_domain_config, list_domains
 from agentrx.rewordings import copilot, step_decoy
 from agentrx.rewordings.step_decoy import PROVIDER, check_generator, generator_settings
@@ -344,6 +345,7 @@ def root_step_view(case, root):
 
 def propose(args):
     sources, cases, labels, hashes = load_dataset(args.trajectories, args.ground_truth)
+    check_send([args.trajectories], args.domain)  # M11: refuse traces with emails or phone numbers
     labeled = [tid for tid in cases if tid in labels]
     ids = args.ids or labeled
     if len(set(ids)) != len(ids) or set(ids) - set(labeled):
