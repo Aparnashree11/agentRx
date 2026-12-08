@@ -1,1 +1,1 @@
-/Users/pmetuku/Downloads/AgentRx/data/benchmark_versions/magentic_one/baseline/v1.0.1/trajectories/b816bfce-3d80-4913-a07d-69b752ce6377.json
+data/benchmark_versions/magentic_one/baseline/v1.0.1/trajectories/b816bfce-3d80-4913-a07d-69b752ce6377.json

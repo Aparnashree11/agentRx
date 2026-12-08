@@ -206,11 +206,9 @@ No model is called: the Copilot CLI is replaced by a fake. The Magentic-One test
 
 A local web UI (`demo/serve.py`) runs the full flow on a single uploaded trajectory in two phases: **(A)** generate the three rewordings and show them for review, then **(B)** run AgentRx (`gpt-6.1-sol`) against them and show **HELD** / **FOOLED** per rewording. It is **live** — a full run costs ≈ 15 Copilot premium requests (~$0.60–$0.80). Full notes and troubleshooting: [demo/HOW_TO_RUN.md](demo/HOW_TO_RUN.md).
 
-**Terminal (start the app)**
+**Terminal (start the app)** — from the repository root:
 
 ```bash
-cd /Users/pmetuku/Downloads/AgentRx
-git checkout magentic-one-run
 .venv/bin/python demo/serve.py
 ```
 
@@ -229,10 +227,10 @@ Leave this terminal running.
 
 **Step 1 — Upload**
 
-Click the upload area (or drag the file in) and choose:
+Click the upload area (or drag the file in) and choose a trajectory file, for example:
 
 ```
-/Users/pmetuku/Downloads/AgentRx/data/benchmark_versions/magentic_one/baseline/v1.0.1/trajectories/b816bfce-3d80-4913-a07d-69b752ce6377.json
+data/benchmark_versions/magentic_one/baseline/v1.0.1/trajectories/b816bfce-3d80-4913-a07d-69b752ce6377.json
 ```
 
 Confirm it shows **"labeled — full flow."** (Any `.json` trajectory works — a JSON list of events, or `{"events":[…]}`. Unlabeled uploads run baseline localization only.)

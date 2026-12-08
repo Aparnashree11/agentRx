@@ -13,8 +13,8 @@ against committed data. Total runtime ~3–4 minutes of screen time.
 ## Pre-flight (once, before recording)
 
 ```bash
-cd /Users/pmetuku/Downloads/AgentRx
-python3 --version        # any python3 works; the demo is stdlib-only
+cd /path/to/AgentRx        # the repository root
+python3 --version          # any python3 works; the demo is stdlib-only
 ```
 
 The recording runs at commit **ac01913** (where the baseline data + reproduce script live).
@@ -107,6 +107,6 @@ git checkout magentic-one-run
 ## Notes / pitfalls
 - Run the whole thing at **ac01913**; `results/track_a/eval/` and the reproduce script live there.
 - The demo is **stdlib-only** — any `python3` works; no venv activation or installs needed.
-- If `python3` is not on PATH, use `PYTHON=/Users/pmetuku/Downloads/AgentRx/.venv/bin/python bash scripts/reproduce_baseline.sh`
-  and `/Users/pmetuku/Downloads/AgentRx/.venv/bin/python tau_demo/show_task.py <id>`.
+- If `python3` is not on PATH, use `PYTHON=.venv/bin/python bash scripts/reproduce_baseline.sh`
+  and `.venv/bin/python tau_demo/show_task.py <id>` (from the repo root).
 - `tau_demo/show_task.py` reads only the committed score files — it never calls a model, so it's instant and can't fail on stage.

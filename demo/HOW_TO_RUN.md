@@ -17,10 +17,8 @@ project's existing `.venv`. It is **live**, so it spends Copilot credits (see §
 > Do the one-time checks in **§0** once before recording. Then perform these steps in order.
 > Cost ≈ **15 Copilot premium requests (~$0.60–$0.80)**; requires Copilot credits (see §4).
 
-**1. Start the app** — open a terminal and run:
+**1. Start the app** — open a terminal in the repository root and run:
 ```bash
-cd /Users/pmetuku/Downloads/AgentRx
-git checkout magentic-one-run
 .venv/bin/python demo/serve.py
 ```
 Wait until it prints: `AgentRx demo running ->  http://127.0.0.1:8750`. Leave this terminal running.
